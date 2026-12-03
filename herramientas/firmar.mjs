@@ -3,8 +3,12 @@
 // publicar una web ni una actualización que la app y el plugin acepten. La pública está en firma/publica.txt
 // y dentro de la app (app/firma.js) y del plugin (WebSocketServer.cpp).
 //
-//   node herramientas/firmar.mjs web           Firma web/: escribe web/firma.json (huella SHA-256 de cada archivo)
-//   node herramientas/firmar.mjs comprobar     Comprueba web/firma.json con la llave pública (lo hace GitHub al publicar)
+//   node herramientas/firmar.mjs web           Firma web/: pone en la política de seguridad (CSP) de index.html las
+//                                              huellas de sus scripts y escribe web/firma.json (huella SHA-256 de
+//                                              cada archivo)
+//   node herramientas/firmar.mjs csp           Solo lo de la CSP, sin firmar (para probar la web en local)
+//   node herramientas/firmar.mjs comprobar     Comprueba web/firma.json con la llave pública y que la CSP tiene las
+//                                              huellas de los scripts (lo hace GitHub al publicar)
 //   node herramientas/firmar.mjs app           Firma la última versión de la app publicada en la release "app":
 //                                              descarga latest.yml y latest-mac.yml, comprueba que las huellas de
 //                                              sus archivos coinciden con lo publicado y sube latest*.yml.sig
@@ -33,12 +37,38 @@ function archivosWeb(dir = WEB, base = ''){
 }
 const listaWeb = () => Object.fromEntries(archivosWeb().map(f => [f, huella(fs.readFileSync(path.join(WEB, f)))]));
 
+// Política de seguridad de la web (CSP, 3-12-2026): la página solo ejecuta sus propios scripts, reconocidos por su
+// huella, en vez de cualquiera escrito en ella ('unsafe-inline'). Si algún día se colara HTML ajeno en la página,
+// un <script> metido ahí no se ejecutaría. Las huellas cambian con cada cambio de un script: se recalculan al
+// firmar. (El plugin mete el suyo, que dice dónde está la web, antes de la CSP, así que no le afecta.)
+const INDEX = path.join(WEB, 'index.html');
+const CSP = /(<meta http-equiv="Content-Security-Policy" content=")([^"]*)(")/;
+function conHuellas(html){
+  if (!CSP.test(html)) throw new Error('index.html no tiene la política de seguridad (CSP)');
+  const huellas = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => `'sha256-${huella(Buffer.from(m[1], 'utf8'))}'`);
+  return html.replace(CSP, (_, a, csp, b) => a + csp.split(';').map(d => {
+    const t = d.trim().split(/\s+/);
+    if (t[0] !== 'script-src') return d;
+    return ' ' + [...t.filter(x => !/^'(sha256-[^']*|unsafe-inline)'$/.test(x)), ...huellas].join(' ');
+  }).join(';').replace(/^ /, '') + b);
+}
+function ponerHuellas(){
+  const antes = fs.readFileSync(INDEX, 'utf8'), despues = conHuellas(antes);
+  if (despues !== antes) fs.writeFileSync(INDEX, despues);
+  console.log('CSP de web/index.html:', (despues.match(/'sha256-/g) || []).length, 'scripts por su huella' + (despues !== antes ? ' (actualizada)' : ''));
+}
+
 const orden = process.argv[2];
-if (orden === 'web') {
-  const datos = JSON.stringify({ fecha: new Date().toISOString(), archivos: listaWeb() });
-  fs.writeFileSync(path.join(WEB, 'firma.json'), JSON.stringify({ datos, firma: firmar(datos) }, null, 1) + '\n');
-  console.log('web/firma.json firmado:', Object.keys(JSON.parse(datos).archivos).length, 'archivos');
+if (orden === 'web' || orden === 'csp') {
+  ponerHuellas();
+  if (orden === 'web') {
+    const datos = JSON.stringify({ fecha: new Date().toISOString(), archivos: listaWeb() });
+    fs.writeFileSync(path.join(WEB, 'firma.json'), JSON.stringify({ datos, firma: firmar(datos) }, null, 1) + '\n');
+    console.log('web/firma.json firmado:', Object.keys(JSON.parse(datos).archivos).length, 'archivos');
+  }
 } else if (orden === 'comprobar') {
+  const html = fs.readFileSync(INDEX, 'utf8');
+  if (conHuellas(html) !== html) { console.error('La CSP de web/index.html no tiene las huellas de sus scripts (o deja ejecutar cualquiera): firma con node herramientas/firmar.mjs web'); process.exit(1); }
   const f = JSON.parse(fs.readFileSync(path.join(WEB, 'firma.json'), 'utf8'));
   if (!valida(f.datos, f.firma)) { console.error('La firma de web/firma.json no es válida'); process.exit(1); }
   const firmados = JSON.parse(f.datos).archivos, ahora = listaWeb();
@@ -67,6 +97,6 @@ if (orden === 'web') {
   }
   fs.rmSync(tmp, { recursive: true, force: true });
 } else {
-  console.log('Uso: node herramientas/firmar.mjs web | comprobar | app | plugins');
+  console.log('Uso: node herramientas/firmar.mjs web | csp | comprobar | app | plugins');
   process.exit(1);
 }

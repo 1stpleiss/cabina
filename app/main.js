@@ -18,6 +18,15 @@ const ORIGIN = new URL(WEB).origin;
 const APP_FILES = require('url').pathToFileURL(__dirname + path.sep).href;
 const ours = url => { try { return new URL(url).origin === ORIGIN || url.startsWith(APP_FILES); } catch { return false; } };
 
+// La app instalada no arranca con opciones que dejarían manejarla desde fuera (3-12-2026): con un depurador remoto
+// (--remote-debugging-port o -pipe), otro programa del ordenador podría ejecutar código en la página de Cabina y usar
+// sus permisos (micro, cámara, pantalla); con un proxy, otras reglas de nombres o sin comprobar los certificados,
+// ver o cambiar su tráfico. --inspect y ELECTRON_RUN_AS_NODE ya los cierran los fusibles (electronFuses en
+// package.json). En desarrollo (npm start) sí valen, para probar.
+const VETADAS = ['remote-debugging-port', 'remote-debugging-pipe', 'remote-allow-origins', 'proxy-server', 'proxy-pac-url',
+  'host-rules', 'host-resolver-rules', 'ignore-certificate-errors', 'ignore-certificate-errors-spki-list', 'disable-web-security'];
+if (app.isPackaged && VETADAS.some(s => app.commandLine.hasSwitch(s))) { app.exit(1); process.exit(1); }
+
 // Presentarse como un Chrome normal (sin "Electron" ni "cabina" en el identificador del navegador): algunos
 // servicios, como Web3Forms (comentarios), rechazan lo que no parece un navegador
 app.userAgentFallback = app.userAgentFallback.replace(/ (cabina|Electron)\/\S+/gi, '');
@@ -27,7 +36,19 @@ app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 
 if (!app.requestSingleInstanceLock()) app.quit();
 
+// Todas las páginas de la app, aisladas del sistema (sandbox), aunque alguna ventana se olvide de pedirlo (3-12-2026)
+app.enableSandbox();
+
 let win = null;
+
+// Ninguna página de la app (la web y las ventanas propias: elegir pantalla, aviso de compartir, control remoto) puede
+// abrir otras ventanas, meter un <webview> ni irse a otra dirección. La ventana principal pone luego sus reglas
+// (los enlaces externos van al navegador; la web, solo la de Cabina).
+app.on('web-contents-created', (e, wc) => {
+  wc.on('will-attach-webview', ev => ev.preventDefault());
+  wc.setWindowOpenHandler(() => ({ action: 'deny' }));
+  wc.on('will-navigate', ev => { if (!win || win.isDestroyed() || wc !== win.webContents) ev.preventDefault(); });
+});
 
 function createWindow(){
   win = new BrowserWindow({
@@ -52,6 +73,11 @@ function createWindow(){
   // En pantalla completa de Mac no hay semáforo: la web quita el hueco que le deja
   win.on('enter-full-screen', () => win.webContents.send('fullscreen', true));
   win.on('leave-full-screen', () => win.webContents.send('fullscreen', false));
+  // Con backgroundThrottling apagado la página se cree siempre visible: se le dice cuándo no se ve (minimizada u
+  // oculta) para que pare lo que solo es para verse
+  const visible = v => { if (!win.isDestroyed()) win.webContents.send('ventana:visible', v); };
+  win.on('minimize', () => visible(false)); win.on('hide', () => visible(false));
+  win.on('restore', () => visible(true)); win.on('show', () => visible(!win.isMinimized()));
 
   // Enlaces externos (descargas de los plugins, créditos...) al navegador; Cabina se queda en la app
   win.webContents.setWindowOpenHandler(({ url }) => {
@@ -109,14 +135,18 @@ async function pickSource(){
   picking = new BrowserWindow({
     parent: win, modal: true, width: 820, height: 560, resizable: false, minimizable: false,
     title: 'Compartir pantalla', backgroundColor: '#0d0e10', show: false,
-    webPreferences: { preload: path.join(__dirname, 'picker-preload.js') },
+    webPreferences: { preload: path.join(__dirname, 'picker-preload.js'), sandbox: true, contextIsolation: true, nodeIntegration: false },
   });
   const w = picking;
   w.once('ready-to-show', () => w.show());
   return new Promise(resolve => {
-    const done = id => { ipcMain.removeHandler('picker:sources'); ipcMain.removeAllListeners('picker:choice'); picking = null; resolve(id); };
-    ipcMain.handle('picker:sources', () => list);
-    ipcMain.once('picker:choice', (e, id) => { done(list.some(x => x.id === id) ? id : null); w.close(); });
+    // Solo cuenta lo que diga la ventana de elegir (3-12-2026): antes, cualquier página de la app podía contestar
+    // por ella (la lista de ventanas abiertas o qué compartir)
+    const suya = e => !w.isDestroyed() && e.sender === w.webContents;
+    const elegir = (e, id) => { if (!suya(e)) return; done(list.some(x => x.id === id) ? id : null); w.close(); };
+    const done = id => { ipcMain.removeHandler('picker:sources'); ipcMain.removeListener('picker:choice', elegir); picking = null; resolve(id); };
+    ipcMain.handle('picker:sources', e => suya(e) ? list : []);
+    ipcMain.on('picker:choice', elegir);
     w.on('closed', () => { if (picking === w) done(null); });
     w.loadFile(path.join(__dirname, 'picker.html'));
   });

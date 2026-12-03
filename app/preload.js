@@ -26,6 +26,9 @@ contextBridge.exposeInMainWorld('CABINA_APP', {
   hud: true,
   sharing: (on, info) => ipcRenderer.send('share:state', !!on, { audio: !!(info && info.audio), warn: String((info && info.warn) || '').slice(0, 200) }),
   onShareStop: cb => ipcRenderer.on('share:stop', () => cb()),
+  // Si la ventana se ve (minimizada u oculta, no): con backgroundThrottling apagado la página no lo sabe, y así
+  // deja de dibujar lo que solo sirve para verse (los medidores)
+  onVisibility: cb => ipcRenderer.on('ventana:visible', (e, v) => cb(!!v)),
   systemAudio: {
     supported: ipcRenderer.sendSync('sysaudio:supported'),
     start: cb => { audioCb = cb; return ipcRenderer.invoke('sysaudio:start'); },

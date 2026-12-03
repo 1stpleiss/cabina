@@ -10,6 +10,10 @@ on:
     paths: ["app/**", ".github/workflows/app.yml"]
   workflow_dispatch:
 
+# El token de GitHub de cada trabajo solo puede leer el repositorio; solo "publicar" puede escribir (subir a la release)
+permissions:
+  contents: read
+
 jobs:
   compilar:
     strategy:

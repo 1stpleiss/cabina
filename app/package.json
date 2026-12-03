@@ -11,7 +11,7 @@
     "win": "electron-builder --win"
   },
   "devDependencies": {
-    "electron": "44.7.2",
+    "electron": "44.12.0",
     "electron-builder": "26.17.0"
   },
   "build": {
@@ -38,6 +38,15 @@
     "directories": {
       "output": "dist",
       "buildResources": "build"
+    },
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true,
+      "loadBrowserProcessSpecificV8Snapshot": false,
+      "grantFileProtocolExtraPrivileges": false
     },
     "mac": {
       "target": [

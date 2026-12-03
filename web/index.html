@@ -7,8 +7,10 @@
      Todo el código va con la web (vendor/); fuera solo se habla con el servidor de PeerJS (poner en contacto
      a los navegadores), los plugins en 127.0.0.1 (puertos 47800-47808), Web3Forms (comentarios) y el
      servicio de claves del relevo de Cloudflare (herramientas/turn). La web
-     publicada va por su nombre porque la Cabina servida por el plugin (Safari) la carga desde 127.0.0.1. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://1stpleiss.github.io; worker-src 'self' blob: https://1stpleiss.github.io; connect-src 'self' https://1stpleiss.github.io https://0.peerjs.com wss://0.peerjs.com ws://127.0.0.1:47800 ws://127.0.0.1:47801 ws://127.0.0.1:47802 ws://127.0.0.1:47803 ws://127.0.0.1:47804 ws://127.0.0.1:47805 ws://127.0.0.1:47806 ws://127.0.0.1:47807 ws://127.0.0.1:47808 https://api.web3forms.com https://cabina-turn.portal-masters-tests.workers.dev blob: data:; img-src 'self' blob: data: https://1stpleiss.github.io; media-src 'self' blob: https://1stpleiss.github.io; font-src 'self' https://1stpleiss.github.io; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+     publicada va por su nombre porque la Cabina servida por el plugin (Safari) la carga desde 127.0.0.1.
+     Desde el 3-12-2026 solo se ejecutan los scripts de esta página, por su huella (sha256-…), y no cualquiera escrito
+     en ella: las huellas las pone herramientas/firmar.mjs al firmar (con cada cambio de un script cambian). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob: https://1stpleiss.github.io 'sha256-Ys69zOH1B5OGCapmM7Fxwv0alf0YelWZRnObES9s06c=' 'sha256-/hWhdExeZIttbp1hdXvAhwxNJ66a2TT9ZseiXSylBh0=' 'sha256-3fvkE2FzCUxw1sz+xdweF/a6vFlgKW4d/qUTSdJsKb0=' 'sha256-50qHbQ3SiUSew6ys/wPe9q86p0aij4J8PS2gw2GOypE='; worker-src 'self' blob: https://1stpleiss.github.io; connect-src 'self' https://1stpleiss.github.io https://0.peerjs.com wss://0.peerjs.com ws://127.0.0.1:47800 ws://127.0.0.1:47801 ws://127.0.0.1:47802 ws://127.0.0.1:47803 ws://127.0.0.1:47804 ws://127.0.0.1:47805 ws://127.0.0.1:47806 ws://127.0.0.1:47807 ws://127.0.0.1:47808 https://api.web3forms.com https://cabina-turn.portal-masters-tests.workers.dev blob: data:; img-src 'self' blob: data: https://1stpleiss.github.io; media-src 'self' blob: https://1stpleiss.github.io; font-src 'self' https://1stpleiss.github.io; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <title>Cabina</title>
 <link rel="icon" type="image/png" href="icono.png">
 <link rel="apple-touch-icon" href="icono.png">
@@ -16,7 +18,7 @@
 // El icono se pide con una versión en la dirección: los navegadores guardan el de la pestaña mucho tiempo y
 // seguían enseñando el anterior. Súbela cada vez que cambie web/icono.png. Con la ruta de la web publicada
 // para la Cabina servida por el plugin.
-const ICONO = (window.CABINA_WEB || '') + 'icono.png?v=3';
+const ICONO = (window.CABINA_WEB || '') + 'icono.png?v=4';
 document.querySelectorAll('link[rel=icon], link[rel=apple-touch-icon]').forEach(l => l.href = ICONO);
 </script>
 <script>
@@ -70,7 +72,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 /* Medidores como los de un DAW: los colores están fijos en su sitio (verde hasta −18 dB, ámbar hasta −6 dB,
    rojo arriba) y el nivel solo destapa más o menos barra, en segmentos */
 .mtr{position:relative;display:block;height:6px;border-radius:2px;background:rgba(255,255,255,.06);overflow:hidden}
-.mtr::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#2fd27c 0 70%,#f5b83d 70% 90%,#f0524f 90%);clip-path:inset(0 calc((1 - var(--v,0)) * 100%) 0 0);transition:clip-path 50ms linear}
+.mtr::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#2fd27c 0 70%,#f5b83d 70% 90%,#f0524f 90%);clip-path:inset(0 calc((1 - var(--v,0)) * 100%) 0 0)}
 .mtr::before{content:"";position:absolute;inset:0;z-index:1;background:repeating-linear-gradient(90deg,transparent 0 3px,var(--seg,var(--panel)) 3px 4px)}
 
 /* Join */
@@ -174,8 +176,6 @@ main{padding:12px;overflow:auto}
 #stage video{width:100%;height:100%;object-fit:contain;display:block}
 #stage .tag{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.6);padding:3px 9px;border-radius:7px;font-size:12.5px;font-weight:500}
 #stage .sbtns{position:absolute;top:8px;right:8px;display:flex;gap:6px}
-#stage .sbtns .btn{background:rgba(0,0,0,.6)}
-#stage .sbtns .btn.on{background:rgba(18,26,64,.9)}
 #stage:focus{outline:none}
 #stage.controlling{border-color:var(--accent-glow);box-shadow:0 0 0 1px var(--accent-glow),0 0 24px rgba(74,102,240,.45)}
 #stage:fullscreen{max-height:none;border:0;border-radius:0}
@@ -259,6 +259,7 @@ a.fcard:not([href]) .fdl{display:none}
 .fcard .fbar{position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--accent-glow);transition:width .2s}
 .fprev{display:block;margin-top:6px;max-width:340px;width:100%}
 img.fprev{width:auto;max-height:200px;border-radius:8px;border:1px solid var(--line)}
+.fview{display:block;margin-top:6px}
 /* Reproductor de los audios del chat, con el estilo de Cabina */
 .aplayer{display:flex;align-items:center;gap:10px;margin-top:6px;max-width:340px;padding:7px 12px 7px 7px;background:var(--panel2);border:1px solid var(--line);border-radius:10px}
 .aplayer .pp{flex:none;width:32px;height:32px;padding:0;display:grid;place-items:center;border-radius:50%;background:var(--accent);border:0;color:#fff;cursor:pointer}
@@ -382,13 +383,46 @@ main{padding:6px 16px 16px}
 #grid{gap:14px}
 .tile{background:radial-gradient(circle at 50% 35%,#171a22,#0b0c10);border:1px solid var(--line);border-radius:20px;box-shadow:0 14px 34px -14px rgba(0,0,0,.7)}
 .tile .avatar{inset:auto;top:50%;left:50%;transform:translate(-50%,-50%);width:28%;max-width:110px;min-width:56px;aspect-ratio:1;border-radius:50%;background:var(--grad);color:#fff;font-size:clamp(22px,3.2vw,40px);box-shadow:0 10px 30px -8px rgba(47,75,227,.6),inset 0 1px 0 rgba(255,255,255,.25)}
-.tile .tag,#stage .tag{background:rgba(12,13,18,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.08);border-radius:999px;padding:5px 11px;left:12px;bottom:12px}
+/* Lo que va encima de los vídeos, sin desenfoque de fondo (backdrop-filter): con vídeo debajo hay que volver a
+   desenfocar en cada fotograma de cada vídeo. Un fondo algo más opaco se ve igual y cuesta mucho menos (3-12-2026) */
+.tile .tag,#stage .tag{background:rgba(12,13,18,.72);border:1px solid rgba(255,255,255,.08);border-radius:999px;padding:5px 11px;left:12px;bottom:12px}
 .tile.speaking{border-color:rgba(102,128,255,.9);box-shadow:0 0 0 2px rgba(93,120,255,.75),0 0 34px rgba(93,120,255,.45),0 14px 34px -14px rgba(0,0,0,.7)}
 .tile .mut{top:12px;left:12px;background:rgba(229,72,77,.9);box-shadow:0 4px 14px rgba(229,72,77,.45)}
 .tile .tctl{top:12px;right:12px}
-.tile .tctl .vol{background:rgba(12,13,18,.55);border-radius:999px;padding:0 8px;height:28px;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.tile .tctl .vol{background:rgba(12,13,18,.72);border-radius:999px;padding:0 8px;height:28px}
 #stage{border-radius:20px;border-color:var(--line);box-shadow:0 20px 50px -16px rgba(0,0,0,.8)}
-#stage .sbtns .btn{background:rgba(12,13,18,.6);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-color:rgba(255,255,255,.1)}
+/* Pantalla compartida (3-12-2026): botones redondos con icono; en pantalla completa, más grandes, se esconden
+   solos con el puntero, entrada con el logo y el nombre, y el logo pequeño en la esquina */
+#stage .tag{display:flex;align-items:center;gap:7px}
+#stage .tag svg{width:14px;height:14px;color:var(--accent-text);flex:none}
+#stage .sbtns{top:12px;right:12px;gap:8px;align-items:center}
+#stage .sb{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:36px;min-width:36px;padding:0 14px 0 11px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(12,13,18,.74);color:#eef0f5;font:500 12.5px Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 20px -8px rgba(0,0,0,.7);transition:background .18s,border-color .18s,transform .12s}
+#stage .sb:hover{background:rgba(34,38,50,.9);border-color:rgba(255,255,255,.26)}
+#stage .sb:active{transform:scale(.94)}
+#stage .sb:focus-visible{outline:2px solid var(--accent-glow);outline-offset:2px}
+#stage .sb svg{width:17px;height:17px;flex:none}
+#stage .sb.full{width:36px;padding:0}
+#stage .sb.on{background:rgba(47,75,227,.9);border-color:rgba(130,150,255,.6);color:#fff}
+#stage .tag,#stage .sbtns{transition:opacity .3s}
+#stage.idle .tag,#stage.idle .sbtns{opacity:0;pointer-events:none}
+#stage.idle:not(.controlling),#stage.idle:not(.controlling) video{cursor:none}
+#stage:fullscreen .tag{left:22px;bottom:20px;font-size:13.5px;padding:7px 14px}
+#stage:fullscreen .sbtns{top:20px;right:22px}
+#stage:fullscreen .sb{height:42px;min-width:42px}
+#stage:fullscreen .sb.full{width:42px}
+#stage .smark{display:none;position:absolute;right:24px;bottom:22px;height:15px;width:auto;opacity:.42;pointer-events:none;filter:drop-shadow(0 1px 4px rgba(0,0,0,.7))}
+#stage:fullscreen .smark{display:block}
+#stage .sintro{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;pointer-events:none;background:radial-gradient(closest-side,rgba(5,6,10,.75),rgba(5,6,10,0))}
+#stage.intro .sintro{display:flex}
+#stage .sintro svg{height:48px;width:auto;filter:drop-shadow(0 6px 26px rgba(93,120,255,.8))}
+#stage .sintro b{font-size:22px;font-weight:650;letter-spacing:-.02em;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+#stage .sintro span{font-size:12px;color:rgba(255,255,255,.75);padding:4px 11px;border-radius:999px;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.12)}
+@media (prefers-reduced-motion:no-preference){
+  #stage.intro .sintro{animation:sintro 1.9s cubic-bezier(.22,1,.36,1) both}
+  #stage.intro .sintro svg{animation:slogo 1.9s cubic-bezier(.22,1,.36,1) both}
+}
+@keyframes sintro{0%{opacity:0}12%{opacity:1}72%{opacity:1}100%{opacity:0}}
+@keyframes slogo{0%{transform:scale(.82)}30%{transform:scale(1)}100%{transform:scale(1.05)}}
 
 /* Panel derecho */
 aside{border-left:0;padding:6px 16px 16px 4px;gap:14px}
@@ -497,6 +531,24 @@ main.sharing #grid{flex:none;align-content:start}
   #bar{margin:4px 8px 10px;border-radius:20px}
   aside{padding:0 12px 12px}
 }
+/* Ventana de la app de escritorio (3-12-2026): lo único que la descarga */
+#dl .card{max-width:440px;text-align:center;padding-top:30px}
+#dl .dlicon{display:block;width:92px;height:92px;margin:0 auto 12px;filter:drop-shadow(0 14px 28px rgba(47,75,227,.42))}
+#dl .sub{max-width:340px;margin:6px auto 0}
+.dlpts{list-style:none;padding:12px 16px;margin:18px 0 0;display:grid;gap:8px;text-align:left;font-size:13px;background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:14px}
+.dlpts li{display:flex;align-items:center;gap:10px}
+.dlpts svg{width:15px;height:15px;flex:none;color:#7fe3b5}
+#dl .actions{flex-wrap:wrap}
+.dlnote{margin:10px 0 0;font-size:11.5px;color:var(--muted)}
+#dl #dlNo{flex:none;margin:0 auto;background:none;border-color:transparent;box-shadow:none;color:var(--muted)}
+#dl #dlNo:hover{color:var(--text)}
+#dl .actions:last-child{margin-top:4px}
+/* Comentarios: un botón con icono a la vista, arriba a la derecha de la entrada y en la cabecera de la sala */
+.fbBtn{display:inline-flex;align-items:center;gap:7px}
+.fbBtn svg{width:15px;height:15px;color:var(--accent-text)}
+.fbBtn:hover svg{color:#c3cfff}
+.brand .fbBtn{margin-left:auto;align-self:flex-start}
+@media (max-width:560px){.fbBtn .lbl{display:none}.fbBtn.btn{padding:7px 9px}}
 /* App de escritorio: la ventana no tiene barra de título. La cabecera hace de barra (se arrastra
    desde los huecos y el nombre de la sala) y deja sitio a los botones de la ventana: a la izquierda
    en Mac (salvo en pantalla completa, donde no hay) y a la derecha en Windows */
@@ -516,7 +568,8 @@ html.app #join .card{-webkit-app-region:no-drag}
 <section id="join">
   <div class="card">
     <div class="brand"><svg class="logo dot big" viewBox="0 0 72 36" role="img" aria-label="Cabina"><path d="M30 3.5H18a14.5 14.5 0 0 0 0 29h12M42 3.5h12a14.5 14.5 0 0 1 0 29H42" fill="none" stroke="url(#lgC)" stroke-width="3.4" stroke-linecap="round"/><rect x="21" y="10.5" width="30" height="15" rx="7.5" fill="url(#lgC)"/></svg><div><h1>Cabina</h1>
-    <p class="sub">Tu DAW en directo, con tu gente.</p></div></div>
+    <p class="sub">Tu DAW en directo, con tu gente.</p></div>
+    <button class="btn sm fbBtn fbo" type="button" id="fbOpen1" title="Un fallo, una idea, algo que falte: lo lee quien hace Cabina" hidden><i data-i="fb"></i><span class="lbl">Comentarios</span></button></div>
 
     <div class="row2">
       <div><label for="name">Tu nombre</label><input id="name" type="text" maxlength="40" placeholder="Fran"></div>
@@ -542,31 +595,35 @@ html.app #join .card{-webkit-app-region:no-drag}
     </div>
 
     <div class="actions">
-      <button class="btn" id="detect">Activar micro y cámara</button>
-      <button class="btn primary" id="enter" disabled>Entrar</button>
+      <button class="btn primary" id="detect">Activar micro y cámara</button>
+      <button class="btn" id="enter" disabled>Entrar</button>
     </div>
 
-    <p class="foot">Usa auriculares · <button class="linkbtn" type="button" id="plugOpen1">Plugin para emitir</button><span class="fbo" hidden> · <button class="linkbtn" type="button" id="fbOpen1">Enviar comentarios</button></span></p>
+    <p class="foot">Usa auriculares · <button class="linkbtn" type="button" id="plugOpen1">Plugin para emitir</button><span class="gaLink" hidden> · <button class="linkbtn" type="button" id="appOpen1">App de escritorio</button></span></p>
     <p id="secure" class="warn foot" hidden>Abre la página por https para usar micro y cámara.</p>
   </div>
   <div class="card getapp" id="getApp" hidden>
     <img id="gaIcon" alt="">
-    <div class="ga-txt"><b>Cabina para escritorio</b><span>Más estable que en el navegador, con los plugins sin trucos y control remoto.</span></div>
-    <div class="ga-btns">
-      <a class="btn primary" id="gaMac" href="https://github.com/1stpleiss/cabina/releases/download/app/Cabina-App-Mac.dmg">Descargar para Mac</a>
-      <a class="btn" id="gaWin" href="https://github.com/1stpleiss/cabina/releases/download/app/Cabina-App-Windows.exe">Windows</a>
-    </div>
+    <div class="ga-txt"><b>Cabina para escritorio</b><span>Más estable que en el navegador, con los plugins al día y control remoto.</span></div>
+    <div class="ga-btns"><button class="btn" type="button" id="gaOpen">Ver la app</button></div>
   </div>
 </section>
 
 <section id="studio" hidden>
   <header>
     <div class="room"><svg class="logo dot " viewBox="0 0 72 36" role="img" aria-label="Cabina"><path d="M30 3.5H18a14.5 14.5 0 0 0 0 29h12M42 3.5h12a14.5 14.5 0 0 1 0 29H42" fill="none" stroke="url(#lgC)" stroke-width="3.4" stroke-linecap="round"/><rect x="21" y="10.5" width="30" height="15" rx="7.5" fill="url(#lgC)"/></svg><h2 id="roomName"></h2><span class="lock" id="roomLock" title="Sala con contraseña" hidden></span><span class="pill" id="status">Conectando…</span><span class="pill ip" id="ipPill" hidden></span></div>
+    <button class="btn sm fbBtn fbo" type="button" id="fbOpen2" title="Un fallo, una idea, algo que falte: lo lee quien hace Cabina" hidden><i data-i="fb"></i><span class="lbl">Comentarios</span></button>
     <button class="btn sm" id="copy" title="Copiar el enlace de la sala"><i data-i="link"></i>Invitar</button>
   </header>
   <div class="layout solo">
     <main>
-      <div id="stage" hidden><video autoplay playsinline muted></video><span class="tag"></span><div class="sbtns"><button class="btn sm ctlb" hidden>Pedir control</button><button class="btn sm full">Pantalla completa</button></div></div>
+      <div id="stage" hidden><video autoplay playsinline muted></video>
+        <span class="tag"><i data-i="screen"></i><span class="nm"></span></span>
+        <div class="sbtns"><button class="sb ctlb" type="button" hidden><i data-i="ptr"></i><span class="lbl">Pedir control</span></button><button class="sb full" type="button" title="Ver en pantalla completa (F o doble clic)" aria-label="Ver en pantalla completa"><i data-i="full"></i></button></div>
+        <!-- En pantalla completa: entrada con el logo y el nombre, y el logo en la esquina, como en la tele -->
+        <div class="sintro" aria-hidden="true"><svg viewBox="0 0 72 36"><defs><linearGradient id="lgS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8197ff"/><stop offset="1" stop-color="#2a44de"/></linearGradient></defs><path d="M30 3.5H18a14.5 14.5 0 0 0 0 29h12M42 3.5h12a14.5 14.5 0 0 1 0 29H42" fill="none" stroke="url(#lgS)" stroke-width="3.4" stroke-linecap="round"/><rect x="21" y="10.5" width="30" height="15" rx="7.5" fill="url(#lgS)"/></svg><b></b><span>Esc para salir</span></div>
+        <svg class="smark" viewBox="0 0 72 36" aria-hidden="true"><path d="M30 3.5H18a14.5 14.5 0 0 0 0 29h12M42 3.5h12a14.5 14.5 0 0 1 0 29H42" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><rect x="21" y="10.5" width="30" height="15" rx="7.5" fill="#fff"/></svg>
+      </div>
       <div id="grid"></div>
     </main>
     <aside hidden>
@@ -612,6 +669,7 @@ html.app #join .card{-webkit-app-region:no-drag}
         <select id="quality"><option value="opus">Opus</option><option value="16">16 bit sin pérdidas</option><option value="24">24 bit sin pérdidas</option></select>
         <div class="info" id="qInfo" hidden></div>
         <div class="info mono" id="dawInfo"></div>
+        <button class="linkbtn" type="button" id="plugOpen3">¿No tienes Cabina Send?</button>
       </div>
     </div>
     <span class="gap"></span>
@@ -626,7 +684,6 @@ html.app #join .card{-webkit-app-region:no-drag}
         <span class="appplug" hidden><button class="linkbtn" type="button" id="appPlugins2">Instalar o actualizar los plugins</button><br></span>
         <span class="ver" id="ver2"></span>
         <button class="linkbtn" type="button" id="forgetKeys" title="Las salas con contraseña en las que has entrado se recuerdan 30 días en este navegador">Olvidar contraseñas guardadas</button>
-        <span class="fbo" hidden><br><button class="linkbtn" type="button" id="fbOpen2">Enviar comentarios</button></span>
       </div>
     </div>
     <button class="btn ib danger" id="leave" title="Salir" data-i="leave"></button>
@@ -638,16 +695,37 @@ html.app #join .card{-webkit-app-region:no-drag}
     <h2>Plugins de Cabina</h2>
     <p class="sub"><b>Cabina Send</b> en el máster para emitir. <b>Cabina Retorno</b> en una pista para recibir. VST3 y AU.</p>
     <div class="actions" id="dlBtns">
-      <a class="btn primary" id="dlMac" href="https://github.com/1stpleiss/cabina/releases/download/plugins/Cabina-Mac.pkg">Mac</a>
-      <a class="btn" id="dlWin" href="https://github.com/1stpleiss/cabina/releases/download/plugins/Cabina-Windows.exe">Windows</a>
+      <a class="btn primary" id="dlMac" href="https://github.com/1stpleiss/cabina/releases/download/plugins/Cabina-Mac.pkg">Descargar para Mac</a>
+      <a class="btn" id="dlWin" href="https://github.com/1stpleiss/cabina/releases/download/plugins/Cabina-Windows.exe">Descargar para Windows</a>
     </div>
     <div class="tips">
       <p><b>¿No se abre?</b> Mac: <i>Ajustes → Privacidad y seguridad → Abrir igualmente</i>. Windows: <i>Más información → Ejecutar de todas formas</i>.</p>
       <p>Luego, vuelve a escanear los plugins en el DAW.</p>
     </div>
-    <p class="sub" id="appOffer">O usa <b>la app de escritorio</b>: <a href="https://github.com/1stpleiss/cabina/releases/download/app/Cabina-App-Mac.dmg">Mac</a> · <a href="https://github.com/1stpleiss/cabina/releases/download/app/Cabina-App-Windows.exe">Windows</a></p>
+    <p class="sub" id="appOffer">O usa <button class="linkbtn" type="button" id="appOpen2">la app de escritorio</button>, que los instala y los mantiene al día sola.</p>
     <p class="sub appplug" hidden>Con la app, los plugins se mantienen al día solos. <button class="linkbtn" type="button" id="appPlugins1">Instalarlos ahora</button></p>
     <div class="actions"><button class="btn" id="plugHave">Ya los tengo</button><button class="btn" id="plugSkip">Solo escucho</button></div>
+  </div>
+</div>
+
+<!-- App de escritorio (3-12-2026): se descarga solo desde aquí, después de abrir esta ventana a propósito -->
+<div id="dl" class="modal" hidden>
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="dlTitle">
+    <img class="dlicon" id="dlIcon" alt="">
+    <h2 id="dlTitle">Cabina para escritorio</h2>
+    <p class="sub">Para entrar en una sala no hace falta: el navegador vale. La app es para quien usa Cabina a menudo.</p>
+    <ul class="dlpts">
+      <li><i data-i="check"></i>Más estable que en el navegador</li>
+      <li><i data-i="check"></i>Instala los plugins y los mantiene al día</li>
+      <li><i data-i="check"></i>Control remoto de la pantalla compartida</li>
+      <li><i data-i="check"></i>Se actualiza sola</li>
+    </ul>
+    <div class="actions" id="dlGo">
+      <a class="btn primary" id="dlAppMac" href="https://github.com/1stpleiss/cabina/releases/download/app/Cabina-App-Mac.dmg">Descargar para Mac</a>
+      <a class="btn" id="dlAppWin" href="https://github.com/1stpleiss/cabina/releases/download/app/Cabina-App-Windows.exe">Descargar para Windows</a>
+    </div>
+    <p class="dlnote">Gratis y sin cuenta · Mac (Intel y Apple Silicon) y Windows 10 y 11</p>
+    <div class="actions"><button class="btn" type="button" id="dlNo">Ahora no</button></div>
   </div>
 </div>
 
@@ -724,6 +802,12 @@ const ICONS = {
   link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
   vol: '<path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/>',
   volOff: '<path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  // Propios, con el mismo trazo: comentarios (bocadillo con un corazón), pantalla completa, salir de ella y control remoto
+  fb: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 13.4 9.1 10.5a1.8 1.8 0 1 1 2.5-2.6l.4.4.4-.4a1.8 1.8 0 1 1 2.5 2.6z" fill="currentColor" stroke-width="1.4"/>',
+  full: '<path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="M9 21H3v-6"/><path d="m3 21 7-7"/>',
+  unfull: '<path d="M14 4v6h6"/><path d="m21 3-7 7"/><path d="M10 20v-6H4"/><path d="m3 21 7-7"/>',
+  ptr: '<path d="M4 4 20.5 10.5 13 13 10.5 20.5z"/>',
 };
 const svg = name => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
 function setIcon(el, name){ const o = el.querySelector(':scope > svg'); if (o) o.outerHTML = svg(name); else el.insertAdjacentHTML('afterbegin', svg(name)); }
@@ -737,7 +821,13 @@ document.addEventListener('input', e => { if (e.target.type === 'range') fillRan
 const roomOf = s => { const m = /[?&]sala=([^&#\s]+)/.exec(s); return m ? decodeURIComponent(m[1]) : s; };
 const keyOf = s => { const m = /[#&]k=([A-Za-z0-9_-]{16,64})/.exec(s); return m ? m[1] : ''; };
 const slug = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40);
-const rid = () => Math.random().toString(36).slice(2,8);
+// Nombres al azar (sala nueva, identificador de cada uno en la sala) con el generador criptográfico (3-12-2026; antes
+// Math.random, que no lo es y daba 6 caracteres): el nombre de una sala pública es lo único que hay que saber para
+// entrar. 32 letras y números sin los que se confunden (l, o, 0, 1): 5 bits por carácter, sin sesgo.
+const rid = (n = 10) => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => 'abcdefghijkmnpqrstuvwxyz23456789'[b & 31]).join('');
+// Texto que llega de los demás (nombres, chat, nombres de archivo) sin caracteres de control ni de dirección
+// (U+202E y compañía): con ellos, "foto‮gpj.exe" se ve como "fotoexe.jpg" y un nombre se puede hacer pasar por otro
+const clean = s => String(s).replace(/[\u0000-\u001f\u007f-\u009f؜​‎‏‪-‮⁠-⁤⁦-⁩﻿]/g, '');
 const hhmm = t => new Date(t).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});
 let toastT;
 function toast(msg, good, ms){ const t=$('#toast'); t.textContent=msg; t.className='show'+(good?' good':''); clearTimeout(toastT); toastT=setTimeout(()=>t.className='',ms||4500); }
@@ -777,28 +867,42 @@ if (window.CABINA_APP) {
   }
   document.documentElement.classList.add('app', 'app-' + window.CABINA_APP.platform);
 }
-if (isWin) { $('#dlBtns').prepend($('#dlWin')); $('#dlWin').classList.add('primary'); $('#dlMac').classList.remove('primary'); }
-// Descarga de la app en la portada: no dentro de la app ni en móviles; el botón de tu sistema, primero y en azul
-if (!window.CABINA_APP && !/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
-  $('#getApp').hidden = false;
-  $('#gaIcon').src = ICONO;
-  if (isWin) {
-    $('#getApp .ga-btns').prepend($('#gaWin'));
-    $('#gaWin').classList.add('primary'); $('#gaWin').textContent = 'Descargar para Windows';
-    $('#gaMac').classList.remove('primary'); $('#gaMac').textContent = 'Mac';
-  }
+if (isWin) {
+  $('#dlBtns').prepend($('#dlWin')); $('#dlWin').classList.add('primary'); $('#dlMac').classList.remove('primary');
+  $('#dlGo').prepend($('#dlAppWin')); $('#dlAppWin').classList.add('primary'); $('#dlAppMac').classList.remove('primary');
 }
-function plugModal(show){
-  $('#plug').hidden = !show;
-  if (!show) try { localStorage.setItem('cabina-plugin-visto', '1'); } catch {}
+// Nada se descarga sin pedirlo (3-12-2026). Antes, la primera visita abría sola la ventana de los plugins, con un
+// botón azul que bajaba el instalador, y en la portada el único botón azul mientras "Entrar" estaba apagado era
+// "Descargar para Mac": quien llegaba con una invitación lo pulsaba creyendo que era para entrar. Ahora la ventana
+// de los plugins solo se abre a mano, el botón azul de la portada es el de entrar y la app se descarga solo desde
+// su ventana. A quien llega con el enlace de una sala no se le enseña la tarjeta de la app: solo un enlace discreto.
+// No dentro de la app ni en móviles (el iPad se presenta como Mac: se le reconoce por la pantalla táctil).
+const MOBILE = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+if (!window.CABINA_APP && !MOBILE) {
+  const invited = new URLSearchParams(location.search).has('sala');
+  $('#getApp').hidden = invited;
+  if (!invited) $('#gaIcon').src = ICONO;
+  $('.gaLink').hidden = !invited;
 }
-let plugSeen = false; try { plugSeen = !!localStorage.getItem('cabina-plugin-visto'); } catch {}
-if (!plugSeen) plugModal(true);
-['#plugOpen1', '#plugOpen2'].forEach(id => $(id).onclick = () => plugModal(true));
+function plugModal(show){ $('#plug').hidden = !show; }
+function dlModal(show){
+  $('#dl').hidden = !show;
+  if (show) { plugModal(false); $('#dlIcon').src = ICONO; $('#dlGo .primary').focus(); }
+}
+try { localStorage.removeItem('cabina-plugin-visto'); } catch {} // lo usaba la ventana que se abría sola
+['#plugOpen1', '#plugOpen2', '#plugOpen3'].forEach(id => $(id).onclick = () => { closePops(); plugModal(true); });
 ['#plugHave', '#plugSkip'].forEach(id => $(id).onclick = () => plugModal(false));
 ['#dlMac', '#dlWin'].forEach(id => $(id).addEventListener('click', () => setTimeout(() => plugModal(false), 300)));
 $('#plug').onclick = e => { if (e.target === e.currentTarget) plugModal(false); };
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#plug').hidden) plugModal(false); });
+['#gaOpen', '#appOpen1', '#appOpen2'].forEach(id => $(id).onclick = () => dlModal(true));
+$('#dlNo').onclick = () => dlModal(false);
+['#dlAppMac', '#dlAppWin'].forEach(id => $(id).addEventListener('click', () => setTimeout(() => { dlModal(false); toast('Descargando la app. Ábrela cuando termine.', true); }, 300)));
+$('#dl').onclick = e => { if (e.target === e.currentTarget) dlModal(false); };
+// Escape cierra la ventana que esté abierta
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if (!$('#dl').hidden) dlModal(false); else if (!$('#plug').hidden) plugModal(false); else if (!$('#fb').hidden) fbShow(false);
+});
 
 /* ---------- dispositivos ---------- */
 const LOOPBACK = /blackhole|vb-?audio|cable output|loopback|soundflower|voicemeeter/i;
@@ -836,7 +940,8 @@ $('#detect').onclick = async () => {
   await fillDevices();
   showDevs();
 };
-function showDevs(){ $('#devs').hidden = false; $('#detect').hidden = true; $('#enter').disabled = false; pvAll(); }
+// Con los dispositivos listos, el botón azul pasa a ser "Entrar"
+function showDevs(){ $('#devs').hidden = false; $('#detect').hidden = true; $('#enter').disabled = false; $('#enter').classList.add('primary'); pvAll(); }
 // Si ya diste permiso a micro y cámara antes, rellena los dispositivos sin pulsar nada
 (async () => {
   try {
@@ -992,7 +1097,7 @@ $('#enter').onclick = async () => {
   if (S.entering) return;
   S.entering = true; $('#enter').disabled = true;
   pvStop();
-  S.name = $('#name').value.trim() || 'Anónimo';
+  S.name = clean($('#name').value).trim() || 'Anónimo';
   const setup = await roomSetup();
   if (!setup || setup.corta) { toast(setup ? 'La contraseña tiene que tener al menos 4 caracteres.' : 'Pon la contraseña de la sala.'); $('#pass').focus(); S.entering = false; $('#enter').disabled = false; pvAll(); return; }
   await useRoom(setup);
@@ -1024,7 +1129,6 @@ $('#enter').onclick = async () => {
   chatOpen(true);
   connect();
   // El DAW no se emite al entrar: se empieza con "Emitir DAW" (la entrada elegida se recuerda)
-  requestAnimationFrame(drawMeters);
 };
 
 /* ---------- salas públicas y con contraseña ---------- */
@@ -1286,7 +1390,7 @@ function send(c, obj){
   try { if (c.open) c.send(obj); } catch {}
 }
 function onData(p, d){
-  if (!d || typeof d !== 'object') return;
+  if (!d || typeof d !== 'object' || typeof d.type !== 'string') return;
   if (d.type === 'auth') { checkAuth(p, d.proof); return; }
   if (d.type === 'auth-no') { if (p.out && p.id === HOST() && S.mode === 'privada') wrongPass(); return; }
   // El "ok" del otro puede llegar mientras aún se comprueba su prueba: se apunta y ready() espera a las dos
@@ -1301,8 +1405,9 @@ function onData(p, d){
   else if (d.type === 'hello') { setName(p, d.name); setCam(p, d.cam !== false); p.tile && p.tile.classList.toggle('mirror', d.mirror === true); p.tile && p.tile.classList.toggle('muted', d.mic === false); }
   else if (d.type === 'mic') { p.tile && p.tile.classList.toggle('muted', !d.on); }
   else if (d.type === 'mirror') { p.tile && p.tile.classList.toggle('mirror', !!d.on); }
-  else if (d.type === 'roster' && Array.isArray(d.ids)) { if (fromHost) d.ids.filter(x => typeof x === 'string' && x.startsWith(HOST() + '-')).forEach(connectTo); }
-  else if (d.type === 'chat' && typeof d.text === 'string') addMsg(p.name, d.text.slice(0,500), d.t);
+  else if (d.type === 'roster' && Array.isArray(d.ids)) { if (fromHost) d.ids.slice(0, 64).filter(x => typeof x === 'string' && x.length < 120 && x.startsWith(HOST() + '-')).forEach(connectTo); }
+  // La hora es la de llegada (la que manda cada uno podría ser cualquiera) y hay un límite por persona
+  else if (d.type === 'chat' && typeof d.text === 'string') { if (chatAllowed(p)) addMsg(p.name, clean(d.text).slice(0, 500), false); }
   else if (d.type === 'cam') setCam(p, !!d.on);
   else if (d.type === 'screen-stop') screens.filter(x => x.p === p && !(x.call.metadata.gen > d.gen)).forEach(x => hideScreen(p, x.call));
   else if (d.type === 'daw-stop') { if (p.dawIn && !(d.gen < p.dawIn.gen)) removeDawIn(p); }
@@ -1434,7 +1539,8 @@ function stopCap(){
 }
 function decodePcm(buf, bits){
   if (bits === 16) {
-    const a = new Int16Array(buf), f = new Float32Array(a.length);
+    // Con un número impar de bytes (no lo manda Cabina, pero sí podría alguien a propósito) Int16Array falla
+    const a = new Int16Array(buf, 0, buf.byteLength >> 1), f = new Float32Array(a.length);
     for (let i = 0; i < a.length; i++) f[i] = a[i] / 32768;
     return f;
   }
@@ -1812,20 +1918,30 @@ function makeMeter(stream, box){
   src.connect(split);
   const bars = box.querySelectorAll('i');
   const buf = new Float32Array(1024);
-  const m = { src, a, bars, buf, hold: [0, 0],
+  const m = { src, a, bars, buf, hold: [0, 0], shown: [0, 0],
     dispose(){ try { src.disconnect(); } catch {} bars.forEach(b => b.style.setProperty('--v', 0)); meters.delete(m); } };
-  meters.add(m); return m;
+  meters.add(m); wakeMeters(); return m;
 }
-function drawMeters(){
+// Se dibujan solo mientras hay medidores y la página se ve (3-12-2026: antes el bucle no paraba desde que se
+// entraba en la sala y cada fotograma reescribía todas las barras). La caída va por tiempo, igual a 60 que a
+// 120 Hz (1,2 de la escala por segundo, la de antes a 60 Hz), y una barra solo se toca si se mueve.
+let meterRaf = 0, meterT = 0;
+function wakeMeters(){ if (!meterRaf && meters.size && !document.hidden && !S.appHidden) { meterT = 0; meterRaf = requestAnimationFrame(drawMeters); } }
+document.addEventListener('visibilitychange', wakeMeters);
+// En la app, la ventana minimizada no cuenta como oculta (así el audio no se frena): la app lo avisa aparte
+if (window.CABINA_APP && window.CABINA_APP.onVisibility) window.CABINA_APP.onVisibility(v => { S.appHidden = !v; wakeMeters(); });
+function drawMeters(t){
+  meterRaf = 0;
+  if (!meters.size || document.hidden || S.appHidden) return;
+  const fall = meterT ? Math.min(0.25, (t - meterT) * 1.2e-3) : 0.02; meterT = t;
   meters.forEach(m => m.a.forEach((an, i) => {
-    an.getFloatTimeDomainData(m.buf);
-    let pk = 0; for (let j = 0; j < m.buf.length; j++) { const v = Math.abs(m.buf[j]); if (v > pk) pk = v; }
-    const db = pk > 0 ? 20 * Math.log10(pk) : -90;
-    const v = Math.max(0, Math.min(1, (db + 60) / 60));
-    m.hold[i] = Math.max(v, m.hold[i] - 0.02);
-    m.bars[i].style.setProperty('--v', m.hold[i].toFixed(3));
+    const b = m.buf; an.getFloatTimeDomainData(b);
+    let pk = 0; for (let j = 0; j < b.length; j++) { const v = b[j] < 0 ? -b[j] : b[j]; if (v > pk) pk = v; }
+    const v = pk > 1e-3 ? Math.min(1, (20 * Math.log10(pk) + 60) / 60) : 0; // de −60 a 0 dB
+    const h = m.hold[i] = Math.max(v, m.hold[i] - fall, 0);
+    if (Math.abs(h - m.shown[i]) >= 0.004 || (!h && m.shown[i])) { m.shown[i] = h; m.bars[i].style.setProperty('--v', h.toFixed(3)); }
   }));
-  requestAnimationFrame(drawMeters);
+  meterRaf = requestAnimationFrame(drawMeters);
 }
 
 /* ---------- DAW entrante ---------- */
@@ -1929,26 +2045,37 @@ setInterval(() => {
 }, 100);
 
 /* ---------- grabación WAV 24 bit ---------- */
-function startRec(p){
-  const d = p.dawIn; const ctx = S.ctx;
-  const node = ctx.createScriptProcessor(4096, 2, 2);
-  const L = [], R = [];
-  node.onaudioprocess = e => { L.push(new Float32Array(e.inputBuffer.getChannelData(0))); R.push(new Float32Array(e.inputBuffer.getChannelData(1))); };
-  const g = ctx.createGain(); g.gain.value = 0;
-  d.meter.src.connect(node); node.connect(g); g.connect(ctx.destination);
+// Con el procesador de audio "cabina-cap", que ya convierte a 24 bit fuera del hilo principal (3-12-2026). Antes,
+// un ScriptProcessor en el hilo principal guardaba coma flotante (un tercio más de memoria) y al parar convertía
+// muestra a muestra, con la página parada varios segundos en las tomas largas y huecos si la página iba cargada.
+// Cada ~10 s lo grabado se junta en un Blob, que el navegador puede pasar a disco. Hasta ~2 horas por toma (el
+// formato WAV no pasa de 4 GB): al llegar, se guarda sola.
+const REC_MAX = 2e9;
+async function startRec(p){
+  const d = p.dawIn; if (!d || d.rec) return;
+  const r = d.rec = { blobs: [], parts: [], bytes: 0, tick: 0 };
+  try { await ensureWorklet(); } catch (e) { d.rec = null; toast('No se pudo grabar: ' + e.message); return; }
+  if (p.dawIn !== d || d.rec !== r) return; // se fue o se paró mientras
+  const node = new AudioWorkletNode(S.ctx, 'cabina-cap', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2], channelCount: 2, channelCountMode: 'explicit' });
+  node.port.postMessage({ bits: 24 });
+  node.port.onmessage = e => {
+    r.parts.push(e.data); r.bytes += e.data.byteLength;
+    if (r.parts.length >= 500) { r.blobs.push(new Blob(r.parts)); r.parts = []; }
+    if (r.bytes >= REC_MAX) { stopRec(p); toast('La toma ha llegado al máximo (unas 2 horas) y se ha guardado. Vuelve a grabar para seguir.', true, 9000); }
+  };
+  d.meter.src.connect(node);
+  r.node = node; r.g = silentSink(node);
   const btn = d.el.querySelector('.rec'); btn.classList.add('on'); btn.title = 'Parar y guardar';
   const t0 = Date.now();
-  const tick = setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000); btn.textContent = `■ ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`; }, 500);
-  d.rec = { node, g, L, R, tick };
+  r.tick = setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000); btn.textContent = `■ ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`; }, 500);
 }
 function stopRec(p){
-  const d = p.dawIn, r = d.rec; if (!r) return;
-  clearInterval(r.tick);
-  try { d.meter.src.disconnect(r.node); } catch {} r.node.disconnect(); r.g.disconnect();
-  d.rec = null;
+  const d = p.dawIn, r = d && d.rec; if (!r) return;
+  d.rec = null; clearInterval(r.tick);
+  if (r.node) { r.node.port.onmessage = null; try { d.meter.src.disconnect(r.node); } catch {} r.node.disconnect(); r.g.disconnect(); }
   const btn = d.el.querySelector('.rec'); btn.classList.remove('on'); btn.textContent = '●'; btn.title = 'Grabar en WAV';
-  if (!r.L.length) return;
-  const blob = wav24(r.L, r.R, S.ctx.sampleRate);
+  if (!r.bytes) return;
+  const blob = new Blob([wavHeader(r.bytes, S.ctx.sampleRate), ...r.blobs, ...r.parts], { type: 'audio/wav' });
   const a = document.createElement('a');
   const stamp = new Date().toISOString().slice(0,16).replace(/[:T]/g, '-');
   a.href = URL.createObjectURL(blob); a.download = `cabina-${slug(p.name) || 'toma'}-${stamp}.wav`;
@@ -1956,20 +2083,14 @@ function stopRec(p){
   setTimeout(() => URL.revokeObjectURL(a.href), 10000);
   toast('Toma guardada en Descargas.', true);
 }
-function wav24(L, R, sr){
-  const n = L.reduce((s, c) => s + c.length, 0), bytes = n * 6;
-  const buf = new ArrayBuffer(44 + bytes), v = new DataView(buf);
+// Cabecera de un WAV estéreo de 24 bit con "bytes" de audio detrás
+function wavHeader(bytes, sr){
+  const v = new DataView(new ArrayBuffer(44));
   const str = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
   str(0,'RIFF'); v.setUint32(4, 36 + bytes, true); str(8,'WAVE'); str(12,'fmt ');
   v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,2,true); v.setUint32(24,sr,true);
   v.setUint32(28,sr*6,true); v.setUint16(32,6,true); v.setUint16(34,24,true); str(36,'data'); v.setUint32(40,bytes,true);
-  let o = 44;
-  for (let c = 0; c < L.length; c++) for (let j = 0; j < L[c].length; j++) for (const x of [L[c][j], R[c][j]]) {
-    const s = Math.max(-1, Math.min(1, x));
-    const iv = Math.round(s < 0 ? s * 0x800000 : s * 0x7FFFFF);
-    v.setUint8(o, iv & 255); v.setUint8(o+1, (iv >> 8) & 255); v.setUint8(o+2, (iv >> 16) & 255); o += 3;
-  }
-  return new Blob([buf], { type: 'audio/wav' });
+  return v.buffer;
 }
 
 /* ---------- vídeo ---------- */
@@ -1998,7 +2119,10 @@ function addTile(p){
   p.tile = t; setName(p, p.name); $('#grid').append(t);
 }
 function setName(p, n){
-  p.name = String(n || 'Anónimo').slice(0, 40);
+  // Sin caracteres invisibles ni de dirección, y "Tú" o "(tú)" son solo para ti (tus mensajes, tu vídeo): nadie más
+  // puede llamarse así para pasar por ti
+  n = clean(n || '').trim().replace(/\s*\(t[úu]\)$/i, '').slice(0, 40);
+  p.name = !n || /^t[úu]$/i.test(n) ? 'Anónimo' : n;
   if (p.tile) {
     p.tile.querySelector('.nm').textContent = p.name; p.tile.querySelector('.avatar').textContent = (p.name[0] || '?').toUpperCase();
     const v = vols[p.name] ?? 1, r = p.tile.querySelector('.vol'); r.value = v; fillRange(r); p.tile.querySelector('video').volume = v;
@@ -2436,17 +2560,43 @@ function renderStage(){
   const cur = screens[screens.length - 1], st = $('#stage'), v = st.querySelector('video');
   st.hidden = !cur; document.querySelector('main').classList.toggle('sharing', !!cur);
   if (!cur) { v.srcObject = null; if (document.fullscreenElement === st) document.exitFullscreen().catch(() => {}); return; }
-  st.querySelector('.tag').textContent = 'Pantalla de ' + cur.p.name;
+  st.querySelector('.tag .nm').textContent = st.querySelector('.sintro b').textContent = 'Pantalla de ' + cur.p.name;
   if (v.srcObject !== cur.stream) { v.srcObject = cur.stream; v.play().catch(() => {}); }
   v.muted = !cur.stream.getAudioTracks().length; setSink(v); // el audio del sistema de quien comparte, si lo manda
   ctlButton();
 }
 $('#screenBtn').onclick = () => S.screen ? stopScreen() : startScreen();
-$('#stage .full').onclick = () => {
-  const st = $('#stage');
-  if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
-  else (st.requestFullscreen || st.webkitRequestFullscreen).call(st);
-};
+// Pantalla completa de lo compartido (3-12-2026): botón con icono (dentro, el de salir), doble clic o la tecla F.
+// Al entrar sale un momento el logo de Cabina con el nombre y "Esc para salir" (la app no enseña el aviso del
+// navegador), y el logo queda pequeño en una esquina, como en la tele. Los controles y el puntero se esconden
+// solos si no se mueve el ratón (el puntero no, mientras controlas ese ordenador).
+{
+  const st = $('#stage'), full = $('#stage .full');
+  const isFull = () => (document.fullscreenElement || document.webkitFullscreenElement) === st;
+  const toggleStageFull = () => {
+    const r = isFull() ? (document.exitFullscreen || document.webkitExitFullscreen).call(document) : (st.requestFullscreen || st.webkitRequestFullscreen).call(st);
+    if (r && r.catch) r.catch(() => {});
+  };
+  full.onclick = toggleStageFull;
+  let idleT = 0, introT = 0;
+  const wake = () => { st.classList.remove('idle'); clearTimeout(idleT); if (isFull()) idleT = setTimeout(() => st.classList.add('idle'), 2500); };
+  ['pointermove', 'pointerdown'].forEach(ev => st.addEventListener(ev, wake));
+  const onFull = () => {
+    const on = isFull();
+    setIcon(full, on ? 'unfull' : 'full');
+    full.title = on ? 'Salir de pantalla completa (Esc)' : 'Ver en pantalla completa (F o doble clic)';
+    full.setAttribute('aria-label', on ? 'Salir de pantalla completa' : 'Ver en pantalla completa');
+    clearTimeout(introT); st.classList.toggle('intro', on);
+    if (on) introT = setTimeout(() => st.classList.remove('intro'), 1900);
+    wake();
+  };
+  document.addEventListener('fullscreenchange', onFull);
+  document.addEventListener('webkitfullscreenchange', onFull);
+  // Doble clic y F, salvo mientras controlas ese ordenador (entonces van a él)
+  const mine = () => { const cur = screens[screens.length - 1]; return !!S.ctlOf && !!cur && cur.p === S.ctlOf; };
+  st.querySelector('video').addEventListener('dblclick', () => { if (!mine()) toggleStageFull(); });
+  st.addEventListener('keydown', e => { if (!mine() && e.code === 'KeyF' && !e.metaKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); toggleStageFull(); } });
+}
 
 /* ---------- control remoto ---------- */
 // Quien mira una pantalla compartida puede pedir controlar ese ordenador (ratón, rueda y teclado). Solo si
@@ -2487,10 +2637,14 @@ function onCtl(p, d){
   if (d.type === 'ctl-req') {
     if (!canBeControlled()) { send(p.dc, { type: 'ctl-no', reason: 'pantalla' }); return; }
     if (S.ctl || S.ctlAsking) { send(p.dc, { type: 'ctl-no', reason: 'ocupado' }); return; }
+    // Tras un "no", esa persona no puede volver a pedirlo en 30 s, y tras tres, en toda la sesión (3-12-2026): así
+    // nadie puede llenarte la pantalla de preguntas hasta que aceptes una sin querer
+    if ((p.ctlNo || 0) >= 3 || Date.now() - (p.ctlNoAt || 0) < 30000) { send(p.dc, { type: 'ctl-no', reason: 'no' }); return; }
     const st = S.screen.getVideoTracks()[0].getSettings();
     S.ctlAsking = true;
     APPCTL.ask(p.name, st.width, st.height).then(r => {
       S.ctlAsking = false;
+      if (!r.ok && (!r.reason || r.reason === 'no')) { p.ctlNo = (p.ctlNo || 0) + 1; p.ctlNoAt = Date.now(); }
       if (!peers.has(p.id) || !S.screen) { if (r.ok) APPCTL.end(); return; }
       if (r.ok) { S.ctl = { p }; send(p.dc, { type: 'ctl-ok' }); }
       else send(p.dc, { type: 'ctl-no', reason: typeof r.reason === 'string' ? r.reason : 'no' });
@@ -2509,7 +2663,8 @@ function ctlButton(){
   b.hidden = !(cur && (cur.p.ctlCap || mine));
   $('#stage').classList.toggle('controlling', mine);
   if (b.hidden) return;
-  b.textContent = mine ? 'Dejar el control' : S.ctlAsk === cur.p ? 'Esperando…' : 'Pedir control';
+  b.querySelector('.lbl').textContent = mine ? 'Dejar el control' : S.ctlAsk === cur.p ? 'Esperando…' : 'Pedir control';
+  b.title = mine ? 'Devolver el control de su ordenador' : 'Pedir controlar su ordenador (ratón y teclado). Tiene que aceptarlo';
   b.classList.toggle('on', mine);
 }
 $('#stage .ctlb').onclick = () => {
@@ -2698,20 +2853,28 @@ document.querySelectorAll('.dot').forEach(d => d.addEventListener('click', () =>
 }));
 
 /* ---------- chat ---------- */
-function addMsg(who, text, t){
-  const m = document.createElement('div'); m.className = 'msg' + (who === 'Tú' ? ' mine' : '');
+// Lo tuyo se marca con "mine", no por el nombre: antes, quien se llamara "Tú" salía como si lo escribieras tú
+function addMsg(who, text, mine){
+  const m = document.createElement('div'); m.className = 'msg' + (mine ? ' mine' : '');
   const w = document.createElement('span'); w.className = 'who'; w.textContent = who;
   const x = document.createElement('span'); x.textContent = text;
-  const tt = document.createElement('span'); tt.className = 't'; tt.textContent = hhmm(t || Date.now());
+  const tt = document.createElement('span'); tt.className = 't'; tt.textContent = hhmm(Date.now());
   m.append(w, x, tt); $('#chatLog').append(m); $('#chatLog').scrollTop = 1e9;
-  chatNew(who === 'Tú');
+  chatNew(mine);
+}
+// Hasta 20 mensajes seguidos y luego uno por segundo por persona: nadie puede llenar el chat de los demás (cada
+// mensaje es un elemento más en su página) hasta colgársela. Lo que pase del límite no se enseña.
+function chatAllowed(p){
+  const now = Date.now(), b = p.chatB || (p.chatB = { n: 20, t: now });
+  b.n = Math.min(20, b.n + (now - b.t) / 1000); b.t = now;
+  if (b.n < 1) return false;
+  b.n--; return true;
 }
 $('#chatForm').onsubmit = e => {
   e.preventDefault();
-  const text = $('#chatIn').value.trim(); if (!text) return;
-  const t = Date.now();
-  peers.forEach(p => send(p.dc, { type: 'chat', text, t }));
-  addMsg('Tú', text, t); $('#chatIn').value = '';
+  const text = clean($('#chatIn').value).trim(); if (!text) return;
+  peers.forEach(p => send(p.dc, { type: 'chat', text, t: Date.now() }));
+  addMsg('Tú', text, true); $('#chatIn').value = '';
 };
 
 /* ---------- archivos por el chat ---------- */
@@ -2719,13 +2882,13 @@ $('#chatForm').onsubmit = e => {
 // coste. Quien recibe lo guarda en memoria hasta que lo descarga; de ahí el límite por archivo.
 // Solo les llega a quienes estén en la sala en ese momento.
 // Hasta 100 MB por archivo (antes, 1 GB): lo que llega se guarda en la memoria de quien lo recibe
-const FILE_MAX = 100 * 1024 ** 2, CHUNK = 64 * 1024;
+const FILE_MAX = 100 * 1024 ** 2, CHUNK = 64 * 1024, FILES_PER_PEER = 2 * 1024 ** 3;
 const fmtSize = n => n < 1048576 ? Math.max(1, Math.round(n / 1024)) + ' KB'
   : n < 1073741824 ? (n / 1048576).toFixed(1).replace('.', ',') + ' MB' : (n / 1073741824).toFixed(2).replace('.', ',') + ' GB';
 // Cada archivo sale como una tarjeta (extensión, nombre, tamaño y estado) que se pulsa para descargarlo.
 // Los audios y las imágenes, además, se pueden escuchar o ver ahí mismo.
-function fileMsg(who, name, size){
-  const m = document.createElement('div'); m.className = 'msg' + (who === 'Tú' ? ' mine' : '');
+function fileMsg(who, name, size, mine){
+  const m = document.createElement('div'); m.className = 'msg' + (mine ? ' mine' : '');
   m.innerHTML = '<span class="who"></span><span class="t"></span><a class="fcard"><span class="fext"></span>'
     + '<span class="fmeta"><span class="fname"></span><span class="fsub mono"></span></span>'
     + '<svg class="fdl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></svg><i class="fbar"></i></a>';
@@ -2734,15 +2897,25 @@ function fileMsg(who, name, size){
   m.querySelector('.fname').textContent = name; card.title = name;
   m.querySelector('.fext').textContent = ((name.match(/\.([a-z0-9]{1,4})$/i) || [])[1] || 'FILE').toUpperCase();
   $('#chatLog').append(m); $('#chatLog').scrollTop = 1e9;
-  chatNew(who === 'Tú');
+  chatNew(mine);
   const ui = {
     status(text, frac){ sub.textContent = fmtSize(size) + (text ? ' · ' + text : ''); bar.style.width = frac > 0 && frac < 1 ? frac * 100 + '%' : '0'; },
     fail(text){ card.classList.add('err'); ui.status(text); },
     ready(url, type){
       card.href = url; card.download = name; card.title = 'Descargar ' + name;
-      let pv = null;
-      if (/^audio\//.test(type)) m.append(audioPlayer(url));
-      else if (/^image\//.test(type)) { pv = document.createElement('img'); pv.alt = name; pv.className = 'fprev'; pv.src = url; m.append(pv); }
+      // Lo que mandan los demás no se abre solo (3-12-2026): el navegador no lee una imagen o un audio ajenos hasta
+      // que se pide verlo o escucharlo. Un fallo en los lectores de imágenes (como el de WebP de 2023) no se puede
+      // aprovechar entonces con solo mandar un archivo a la sala.
+      if (/^audio\//.test(type)) m.append(audioPlayer(url, !mine));
+      else if (/^image\//.test(type)) {
+        const img = () => { const pv = document.createElement('img'); pv.alt = name; pv.className = 'fprev'; pv.src = url; return pv; };
+        if (mine) m.append(img());
+        else {
+          const b = document.createElement('button'); b.type = 'button'; b.className = 'linkbtn fview'; b.textContent = 'Ver la imagen';
+          b.onclick = () => { b.replaceWith(img()); $('#chatLog').scrollTop = 1e9; };
+          m.append(b);
+        }
+      }
       $('#chatLog').scrollTop = 1e9;
     },
   };
@@ -2753,8 +2926,9 @@ function fileMsg(who, name, size){
 // elegida y solo uno a la vez.
 const players = new Set();
 const mmss = t => isFinite(t) ? Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0') : '0:00';
-function audioPlayer(url){
-  const a = new Audio(); a.preload = 'metadata'; a.src = url; setSink(a); players.add(a);
+// lazy: no se lee nada del archivo (ni la duración) hasta darle al play; para los audios que mandan los demás
+function audioPlayer(url, lazy){
+  const a = new Audio(); a.preload = lazy ? 'none' : 'metadata'; a.src = url; setSink(a); players.add(a);
   const el = document.createElement('div'); el.className = 'aplayer';
   el.innerHTML = `<button class="pp" type="button" title="Reproducir">${svg('play')}</button>`
     + '<input type="range" min="0" max="1000" value="0" aria-label="Posición"><span class="tm mono">0:00</span>';
@@ -2778,7 +2952,7 @@ function sendFiles(files){
   for (const f of files) {
     if (!f.size) continue;
     if (f.size > FILE_MAX) { toast(`${f.name} pesa ${fmtSize(f.size)}: el límite es 100 MB por archivo.`); continue; }
-    const ui = fileMsg('Tú', f.name, f.size), prog = new Map();
+    const ui = fileMsg('Tú', f.name, f.size, true), prog = new Map();
     ui.ready(URL.createObjectURL(f), f.type);
     const show = () => {
       const v = [...prog.values()], ok = v.filter(x => x === 1).length, bad = v.filter(x => x < 0).length;
@@ -2812,14 +2986,21 @@ function sendFile(id, f, progress){
 }
 function wireFileIn(c){
   const p = ensurePeer(c.peer), m = c.metadata || {};
-  const size = +m.size || 0, name = String(m.name || 'archivo').slice(0, 200);
+  const size = +m.size || 0, name = clean(m.name || '').trim().slice(0, 200) || 'archivo';
   if (!(size > 0 && size <= FILE_MAX)) { c.on('open', () => c.close()); return; }
   // Como mucho 3 archivos a la vez por persona: lo que llega se guarda en memoria
   if ((p.filesIn || 0) >= 3) { c.on('open', () => c.close()); return; }
-  p.filesIn = (p.filesIn || 0) + 1;
+  // Y como mucho 2 GB por persona en toda la sesión (3-12-2026): sin tope, alguien podría mandar archivo tras
+  // archivo hasta llenar la memoria o el disco de los demás
+  if ((p.filesGot || 0) + size > FILES_PER_PEER) {
+    c.on('open', () => c.close());
+    if (!p.filesWarned) { p.filesWarned = true; toast(`${p.name} ha mandado más de 2 GB en archivos: no se reciben más suyos en esta sesión.`, false, 8000); }
+    return;
+  }
+  p.filesIn = (p.filesIn || 0) + 1; p.filesGot = (p.filesGot || 0) + size;
   let counted = true;
   const uncount = () => { if (counted) { counted = false; p.filesIn--; } };
-  const ui = fileMsg(p.name, name, size), parts = [];
+  const ui = fileMsg(p.name, name, size, false), parts = [];
   // Solo audio e imágenes normales conservan su tipo (para escucharlos o verlos en el chat). Lo demás va como
   // binario: un .html o un .svg con su tipo se abriría como página de Cabina con un clic central.
   const type = typeof m.type === 'string' && /^(audio\/[\w.+-]+|image\/(png|jpeg|gif|webp|avif))$/.test(m.type) ? m.type : 'application/octet-stream';
@@ -2834,7 +3015,7 @@ function wireFileIn(c){
     ui.status('Pulsa para descargar');
     ui.ready(URL.createObjectURL(new Blob(parts, { type })), type); parts.length = 0;
   });
-  c.on('close', () => { uncount(); if (!done) { parts.length = 0; ui.fail('Se cortó antes de terminar'); } });
+  c.on('close', () => { uncount(); if (!done) { parts.length = 0; p.filesGot -= size; ui.fail('Se cortó antes de terminar'); } });
   c.on('error', () => {});
 }
 $('#fileBtn').onclick = () => $('#fileIn').click();
