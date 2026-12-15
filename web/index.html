@@ -10,7 +10,7 @@
      publicada va por su nombre porque la Cabina servida por el plugin (Safari) la carga desde 127.0.0.1.
      Desde el 3-12-2026 solo se ejecutan los scripts de esta página, por su huella (sha256-…), y no cualquiera escrito
      en ella: las huellas las pone herramientas/firmar.mjs al firmar (con cada cambio de un script cambian). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob: https://1stpleiss.github.io 'sha256-Ys69zOH1B5OGCapmM7Fxwv0alf0YelWZRnObES9s06c=' 'sha256-/hWhdExeZIttbp1hdXvAhwxNJ66a2TT9ZseiXSylBh0=' 'sha256-3fvkE2FzCUxw1sz+xdweF/a6vFlgKW4d/qUTSdJsKb0=' 'sha256-50qHbQ3SiUSew6ys/wPe9q86p0aij4J8PS2gw2GOypE='; worker-src 'self' blob: https://1stpleiss.github.io; connect-src 'self' https://1stpleiss.github.io https://0.peerjs.com wss://0.peerjs.com ws://127.0.0.1:47800 ws://127.0.0.1:47801 ws://127.0.0.1:47802 ws://127.0.0.1:47803 ws://127.0.0.1:47804 ws://127.0.0.1:47805 ws://127.0.0.1:47806 ws://127.0.0.1:47807 ws://127.0.0.1:47808 https://api.web3forms.com https://cabina-turn.portal-masters-tests.workers.dev blob: data:; img-src 'self' blob: data: https://1stpleiss.github.io; media-src 'self' blob: https://1stpleiss.github.io; font-src 'self' https://1stpleiss.github.io; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob: https://1stpleiss.github.io 'sha256-Ys69zOH1B5OGCapmM7Fxwv0alf0YelWZRnObES9s06c=' 'sha256-/hWhdExeZIttbp1hdXvAhwxNJ66a2TT9ZseiXSylBh0=' 'sha256-3fvkE2FzCUxw1sz+xdweF/a6vFlgKW4d/qUTSdJsKb0=' 'sha256-FnvSrof6on3wZ5th9uOyI8WQTPLuRHxrlvArv82DAsw='; worker-src 'self' blob: https://1stpleiss.github.io; connect-src 'self' https://1stpleiss.github.io https://0.peerjs.com wss://0.peerjs.com ws://127.0.0.1:47800 ws://127.0.0.1:47801 ws://127.0.0.1:47802 ws://127.0.0.1:47803 ws://127.0.0.1:47804 ws://127.0.0.1:47805 ws://127.0.0.1:47806 ws://127.0.0.1:47807 ws://127.0.0.1:47808 https://api.web3forms.com https://cabina-turn.portal-masters-tests.workers.dev blob: data:; img-src 'self' blob: data: https://1stpleiss.github.io; media-src 'self' blob: https://1stpleiss.github.io; font-src 'self' https://1stpleiss.github.io; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <title>Cabina</title>
 <link rel="icon" type="image/png" href="icono.png">
 <link rel="apple-touch-icon" href="icono.png">
@@ -559,6 +559,35 @@ html.app-darwin.app-full header{padding-left:14px}
 html.app-win32 header{padding-right:150px}
 html.app #join{-webkit-app-region:drag}
 html.app #join .card{-webkit-app-region:no-drag}
+/* Cabina de voz (14-12-2026) */
+#voxMe .head,.voxin .head{display:flex;align-items:center;gap:8px}
+#voxMe .head b,.voxin .head b{margin-right:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#voxMe .recdot{background:#5d6575;box-shadow:none;animation:none}
+#voxMe.rec .recdot,#voxHud.rec .recdot{background:var(--red);box-shadow:0 0 10px var(--red)}
+#voxMe #voxNote,.voxin .vst{font-size:12px;color:var(--muted);white-space:nowrap}
+#voxMe .info{font-size:12.5px;line-height:1.45}
+.vlvl{height:6px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden;margin:10px 0 2px}
+.vlvl i{display:block;height:100%;width:0;background:#7fe3b5;transition:width .08s linear}
+#voxMe .line .btn{flex:1}
+#voxMe + #voxList:not(:empty){border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.voxin{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.voxin:first-child{border-top:0;padding-top:0;margin-top:0}
+.voxin .livedot{background:#5d6575;animation:none}
+.voxin.rec .livedot{background:var(--red)}
+.voxin .vbtns{display:flex;gap:8px;margin-top:8px}
+.voxin .vbtns .btn{flex:1}
+.voxin .vinfo{font-size:12px;line-height:1.45}
+.voxin .vtwo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:8px}
+.voxin select{padding:5px 8px;font-size:12.5px;width:100%}
+.voxin .line .lbl.r{text-align:right}
+.voxin .vend{margin-top:10px;font-size:12px}
+.tile .voxb{background:rgba(0,0,0,.6);white-space:nowrap}
+#voxHud{position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:7;display:flex;align-items:center;gap:8px;max-width:calc(100% - 24px);padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(14,15,20,.88);color:var(--text);font-weight:600;font-size:12.5px;line-height:1.2;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+#voxHud span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#voxHud .recdot{background:#5d6575;box-shadow:none;animation:none}
+#voxHud.rec{border-color:rgba(255,90,90,.45)}
+@media (prefers-reduced-motion:no-preference){#voxMe.rec .recdot,#voxHud.rec .recdot,.voxin.rec .livedot{animation:live 1.6s ease-in-out infinite}}
+@media (max-width:560px){#voxHud{top:auto;bottom:calc(72px + env(safe-area-inset-bottom))}body.voxOn #toast{bottom:124px}}
 </style>
 </head>
 <body>
@@ -627,6 +656,19 @@ html.app #join .card{-webkit-app-region:no-drag}
       <div id="grid"></div>
     </main>
     <aside hidden>
+      <div class="box" id="voxBox" hidden>
+        <h3>Cabina de voz</h3>
+        <div id="voxMe" hidden>
+          <div class="head"><i class="recdot"></i><b id="voxMeSt"></b><span class="mono" id="voxNote"></span></div>
+          <p class="info" id="voxMeSub"></p>
+          <div class="vlvl" aria-hidden="true"><i id="voxLvl"></i></div>
+          <label class="chk"><input type="checkbox" id="voxMon"> Escucharme (con auriculares)</label>
+          <div class="line"><span class="lbl">Volumen</span><input type="range" id="voxVol" min="0" max="1.2" step="0.01" value="0.8" aria-label="Volumen de tu escucha y de la base"></div>
+          <p class="info" id="voxTip" hidden>Quítate los auriculares, pega uno al micro y no hagas ruido unos segundos.</p>
+          <div class="line"><button class="btn sm" type="button" id="voxMeas" title="Para que las tomas caigan a tiempo con la base">Medir latencia</button><button class="btn sm danger" type="button" id="voxEnd">Terminar</button></div>
+        </div>
+        <div id="voxList"></div>
+      </div>
       <div class="box" id="dawBox" hidden>
         <h3>DAW en directo</h3>
         <div id="dawList"></div>
@@ -761,6 +803,17 @@ html.app #join .card{-webkit-app-region:no-drag}
     <div class="actions"><button class="btn" type="button" id="fbCancel">Cancelar</button><button class="btn primary" id="fbSend">Enviar</button></div>
   </form>
 </div>
+
+<!-- Cabina de voz (14-12-2026): alguien de la sala pide grabarte. No pasa nada hasta que aceptas -->
+<div id="voxAsk" class="modal" hidden>
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="voxAskT">
+    <h2 id="voxAskT"><span id="voxAskName"></span> quiere grabarte</h2>
+    <p class="sub">Tu micro se grabará sin filtros en este dispositivo y cada toma se le enviará al terminar. Te mandará la base y podrás escucharte con autotune.</p>
+    <div class="tips"><p><b>Usa auriculares con cable.</b> Con Bluetooth el retardo es demasiado para cantar escuchándote.</p></div>
+    <div class="actions"><button class="btn" type="button" id="voxNo">No</button><button class="btn primary" type="button" id="voxYes">Aceptar</button></div>
+  </div>
+</div>
+<button id="voxHud" type="button" hidden title="Ver la cabina de voz"><span class="recdot"></span><span id="voxHudT"></span></button>
 
 <div id="toast"></div>
 
@@ -1049,7 +1102,9 @@ async function getTalk(){
 const WEBKIT = /AppleWebKit/.test(navigator.userAgent) && !/Chrome|Chromium|Edg/.test(navigator.userAgent);
 // En Safari la cancelación de eco activa el procesado de voz de macOS, que también procesa y baja
 // todo lo que suena (el DAW que escuchas incluido). Con auriculares no hace falta: allí va apagada.
-const talkAudio = () => ({ echoCancellation: !WEBKIT, noiseSuppression: S.ns === 'normal', autoGainControl: true });
+// En la cabina de voz (S.raw) el micro va sin ningún procesado: es lo que se graba.
+const talkAudio = () => S.raw ? { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
+  : { echoCancellation: !WEBKIT, noiseSuppression: S.ns === 'normal', autoGainControl: true };
 
 // Reducción de ruido del micro: "normal" es la del navegador; "fuerte" pasa el micro por RNNoise
 // (red neuronal, la de muchas apps de llamadas), que quita teclado, ventiladores, ruido de calle...
@@ -1073,7 +1128,7 @@ function loadRnnoise(){
 async function cleanMic(stream){
   dropMicChain();
   const raw = stream.getAudioTracks()[0];
-  if (S.ns !== 'fuerte' || !raw) return stream;
+  if (S.ns !== 'fuerte' || S.raw || !raw) return stream;
   try {
     if (S.ctx.sampleRate !== 48000) throw new Error('este navegador no lo permite');
     const { lib, wasm } = await loadRnnoise();
@@ -1411,6 +1466,7 @@ function onData(p, d){
   else if (d.type === 'cam') setCam(p, !!d.on);
   else if (d.type === 'screen-stop') screens.filter(x => x.p === p && !(x.call.metadata.gen > d.gen)).forEach(x => hideScreen(p, x.call));
   else if (d.type === 'daw-stop') { if (p.dawIn && !(d.gen < p.dawIn.gen)) removeDawIn(p); }
+  else if (d.type.startsWith('vox')) onVox(p, d);
   else if (d.type.startsWith('ctl')) onCtl(p, d);
 }
 function onCall(call){
@@ -1434,7 +1490,7 @@ function onCall(call){
 function wireTalk(p, call){ p.talkCall = call; call.on('stream', s => attachTalk(p, s)); call.on('error', () => {}); }
 function removePeer(id){
   const p = peers.get(id); if (!p) return;
-  ctlGone(p);
+  ctlGone(p); voxGone(p);
   removeDawIn(p); hideScreen(p);
   [p.talkCall, p.dawOut, p.pcmOut, p.dawCallIn, p.screenOut, p.screenIn].forEach(c => { try { c && c.close(); } catch {} });
   try { p.dc && p.dc.close(); } catch {}
@@ -1731,9 +1787,179 @@ class CabinaCap extends AudioWorkletProcessor {
       const v = Math.round(s < 0 ? s * 0x800000 : s * 0x7FFFFF);
       o[k++] = v & 255; o[k++] = (v >> 8) & 255; o[k++] = (v >> 16) & 255; }
     this.port.postMessage(o.buffer, [o.buffer]); } }
+// Cabina de voz (14-12-2026): lo que oye el artista (su voz, con autotune si se quiere), la toma (su micro tal cual,
+// mono a 24 bit, desde el instante exacto que diga la página) y la medida de la latencia de ida y vuelta (pitidos
+// cortos por la salida y el micro grabado). Ver "cabina de voz" en el script de la página.
+const VOZ_ESCALAS = { cromatica: [0,1,2,3,4,5,6,7,8,9,10,11], mayor: [0,2,4,5,7,9,11], menor: [0,2,3,5,7,8,10],
+  armonica: [0,2,3,5,7,8,11], pentamenor: [0,3,5,7,10], pentamayor: [0,2,4,7,9] };
+function vozChirp(sr){ const n = Math.round(sr * 0.012), T = n / sr, c = new Float32Array(n);
+  for (let i = 0; i < n; i++) { const t = i / sr;
+    c[i] = Math.sin(2 * Math.PI * (900 * t + 4100 * t * t / (2 * T))) * (0.5 - 0.5 * Math.cos(2 * Math.PI * i / (n - 1))); }
+  return c; }
+class CabinaVoz extends AudioWorkletProcessor {
+  constructor(){ super(); const sr = sampleRate; this.sr = sr;
+    this.mon = false; this.tune = true; this.key = 9; this.ok = new Uint8Array(12); this.escala('cromatica'); this.vel(10); this.vol = 0.8;
+    // Autotune: se lee la voz de una línea de retardo a otra velocidad y, para no alejarse, se salta un periodo exacto
+    // de la voz con un fundido corto. Añade de 2 a 5 ms (más cuanto más grave la voz).
+    this.N = 16384; this.mask = this.N - 1; this.buf = new Float32Array(this.N); this.w = 0;
+    this.dMin = Math.max(16, Math.round(sr * 0.0005)); this.r = -this.dMin; this.fadeLen = Math.round(sr * 0.0027);
+    this.fading = false; this.r2 = 0; this.fpos = 0; this.cs = 0; this.corr = 0; this.mix = 1; this.mixStep = 1 / (sr * 0.01); this.P = sr / 150;
+    // Tono: YIN con ventana larga a media resolución (¿hay voz?, ¿en qué zona?) y otra fina de 1,5 periodos pegada al
+    // presente, que es la que manda (con la larga sola, el vibrato se quedaba casi entero con la corrección más dura)
+    this.dec = sr > 32000 ? 2 : 1; this.dsr = sr / this.dec; this.DN = 4096; this.dmask = this.DN - 1;
+    this.dbuf = new Float32Array(this.DN); this.dw = 0; this.dph = 0;
+    this.W = Math.round(this.dsr * 0.021); this.tauMax = Math.floor(this.dsr / 70); this.tauMin = Math.max(2, Math.floor(this.dsr / 1100));
+    this.seg = new Float32Array(this.W + this.tauMax + 2); this.dif = new Float32Array(this.tauMax + 2); this.cmn = new Float32Array(this.tauMax + 2);
+    this.seg2 = new Float32Array(Math.ceil(this.tauMax * 1.5) + this.tauMax + 8); this.ns = new Float32Array(this.tauMax + 3);
+    this.hc = 0; this.hf = 0; this.gate = Math.pow(10, -50 / 20); this.rms = 0; this.voiced = false; this.unv = 0;
+    this.midi = 0; this.coarse = 0; this.hist = []; this.target = -1;
+    const w0 = 2 * Math.PI * 2500 / sr, cw = Math.cos(w0), al = Math.sin(w0) / (2 * Math.SQRT1_2), a0 = 1 + al;
+    this.b0 = (1 - cw) / 2 / a0; this.b1 = (1 - cw) / a0; this.b2 = this.b0; this.a1 = -2 * cw / a0; this.a2 = (1 - al) / a0; this.z1 = 0; this.z2 = 0;
+    this.rec = null; this.meas = null; this.chirp = vozChirp(sr); this.peak = 0; this.sc = 0; this.dAcc = 0; this.dN = 0;
+    this.port.onmessage = e => this.msg(e.data || {}); }
+  escala(n){ this.ok.fill(0); for (const p of (VOZ_ESCALAS[n] || VOZ_ESCALAS.cromatica)) this.ok[p] = 1; }
+  vel(ms){ ms = Math.max(0, +ms || 0); this.alpha = ms <= 0 ? 1 : 1 - Math.exp(-1 / (ms * 0.001 * this.sr)); }
+  msg(m){
+    if (m.type === 'set') {
+      if ('mon' in m) this.mon = !!m.mon;
+      if ('tune' in m) this.tune = !!m.tune;
+      if ('key' in m) this.key = (((m.key | 0) % 12) + 12) % 12;
+      if ('scale' in m) this.escala(m.scale);
+      if ('speed' in m) this.vel(m.speed);
+      if ('vol' in m) this.vol = Math.max(0, Math.min(1.5, +m.vol || 0));
+      this.target = -1;
+    } else if (m.type === 'rec' && !this.rec && !this.meas) {
+      // at: fotograma (el reloj de currentFrame) desde el que se graba; antes de él no se guarda nada
+      this.rec = { at: Math.max(0, +m.at || 0), on: false, F: 4800, n: 0, o: new Uint8Array(4800 * 3) };
+    } else if (m.type === 'stop' && this.rec) {
+      const r = this.rec; this.rec = null;
+      if (r.n) { const b = r.o.slice(0, r.n * 3).buffer; this.port.postMessage({ type: 'pcm', b }, [b]); }
+      this.port.postMessage({ type: 'end' });
+    } else if (m.type === 'measure' && !this.rec && !this.meas) {
+      const sr = this.sr, k = Math.max(1, Math.min(20, (m.count | 0) || 8)), int = Math.round(Math.max(0.3, Math.min(1, +m.interval || 0.5)) * sr);
+      const len = Math.round(0.3 * sr) + k * int + Math.round(0.25 * sr);
+      this.meas = { k, int, lvl: Math.max(0, Math.min(0.8, +m.level || 0.5)), len, buf: new Float32Array(len), pos: 0, emits: [], next: Math.round(0.3 * sr), cp: -1 };
+    } }
+  take(x){ const r = this.rec, o = r.o, k = r.n * 3, s = x > 1 ? 1 : x < -1 ? -1 : x;
+    const v = Math.round(s < 0 ? s * 0x800000 : s * 0x7FFFFF);
+    o[k] = v & 255; o[k + 1] = (v >> 8) & 255; o[k + 2] = (v >> 16) & 255;
+    if (++r.n === r.F) { const b = o.slice().buffer; this.port.postMessage({ type: 'pcm', b }, [b]); r.n = 0; } }
+  // Medida: mientras dura, la salida son solo los pitidos (nada de escucha) y se guarda lo que entra por el micro
+  medir(inp, L, R, n){ const m = this.meas, c = this.chirp;
+    for (let i = 0; i < n; i++) {
+      if (m.pos < m.len) m.buf[m.pos] = inp ? inp[i] : 0;
+      if (m.pos === m.next && m.emits.length < m.k) { m.emits.push(m.pos); m.cp = 0; m.next += m.int; }
+      let o = 0;
+      if (m.cp >= 0) { o = c[m.cp++] * m.lvl; if (m.cp >= c.length) m.cp = -1; }
+      L[i] = o; if (R) R[i] = o; m.pos++; }
+    if (m.pos >= m.len) {
+      this.meas = null; this.buf.fill(0); this.r = this.w - this.dMin; this.fading = false; this.hist.length = 0;
+      this.port.postMessage({ type: 'measured', buf: m.buf, emits: m.emits, chirp: this.chirp.slice(), sr: this.sr }, [m.buf.buffer]); } }
+  detect(){
+    const W = this.W, tm = this.tauMax, n = W + tm + 1, seg = this.seg, start = this.dw - n;
+    if (start < 0) return;
+    for (let i = 0; i < n; i++) seg[i] = this.dbuf[(start + i) & this.dmask];
+    const top = n - 1; let e = 0;
+    for (let j = 0; j < W; j++) e += seg[top - j] * seg[top - j];
+    this.rms = Math.sqrt(e / W);
+    if (this.rms < this.gate) return this.noVoz();
+    const dif = this.dif, cmn = this.cmn; let run = 0; cmn[0] = 1;
+    for (let tau = 1; tau <= tm; tau++) { let s = 0; const o = top - tau;
+      for (let j = 0; j < W; j++) { const d = seg[top - j] - seg[o - j]; s += d * d; }
+      dif[tau] = s; run += s; cmn[tau] = run > 0 ? s * tau / run : 1; }
+    let t = -1;
+    for (let tau = this.tauMin; tau < tm; tau++) {
+      if (cmn[tau] < 0.15) { while (tau + 1 < tm && cmn[tau + 1] < cmn[tau]) tau++; t = tau; break; } }
+    if (t < 0) { let mi = this.tauMin, mv = cmn[mi];
+      for (let tau = mi + 1; tau < tm; tau++) if (cmn[tau] < mv) { mv = cmn[tau]; mi = tau; }
+      if (mv > 0.3) return this.noVoz();
+      t = mi; }
+    let sh = 0; const a = dif[t - 1], b = dif[t], c = dif[t + 1], den = a - 2 * b + c;
+    if (den > 0) { sh = 0.5 * (a - c) / den; if (sh > 0.5) sh = 0.5; else if (sh < -0.5) sh = -0.5; }
+    const m = 69 + 12 * Math.log2(this.dsr / (t + sh) / 440), h = this.hist;
+    h.push(m); if (h.length > 3) h.shift();
+    let med = m;
+    if (h.length === 3) { const x = h[0], y = h[1], z = h[2]; med = Math.max(Math.min(x, y), Math.min(Math.max(x, y), z)); }
+    if (!this.voiced) { this.midi = med; this.P = this.sr / (440 * Math.pow(2, (med - 69) / 12)); }
+    this.coarse = med; this.voiced = true; this.unv = 0; }
+  fine(){
+    const Pd = this.dsr / (440 * Math.pow(2, (this.coarse - 69) / 12)), W = Math.max(32, Math.round(Pd * 1.5));
+    const t0 = Math.max(this.tauMin, Math.floor(Pd / 1.22)), t1 = Math.min(this.tauMax, Math.ceil(Pd * 1.22));
+    const len = W + t1 + 2, start = this.dw - len;
+    if (start < 0 || t1 - t0 < 3) return;
+    const s2 = this.seg2, ns = this.ns;
+    for (let i = 0; i < len; i++) s2[i] = this.dbuf[(start + i) & this.dmask];
+    const top = len - 1; let best = -2, bt = -1;
+    for (let tau = t0 - 1; tau <= t1 + 1; tau++) { let r = 0, q = 0; const o = top - tau;
+      for (let j = 0; j < W; j++) { const a = s2[top - j], b = s2[o - j]; r += a * b; q += a * a + b * b; }
+      const v = q > 0 ? 2 * r / q : 0; ns[tau] = v;
+      if (tau >= t0 && tau <= t1 && v > best) { best = v; bt = tau; } }
+    let m = this.coarse;
+    if (bt > t0 && bt < t1 && best > 0.6) {
+      const a = ns[bt - 1], b = ns[bt], c = ns[bt + 1], den = a - 2 * b + c;
+      let sh = den < 0 ? 0.5 * (a - c) / den : 0; if (sh > 0.5) sh = 0.5; else if (sh < -0.5) sh = -0.5;
+      m = 69 + 12 * Math.log2(this.dsr / (bt + sh) / 440); }
+    this.midi = m; this.P = this.sr / (440 * Math.pow(2, (m - 69) / 12)); }
+  noVoz(){ if (++this.unv >= 2) { this.voiced = false; this.hist.length = 0; this.target = -1; } }
+  // Nota de la escala más cercana, con un poco de histéresis para no saltar entre dos notas
+  correction(){
+    if (!this.tune || !this.voiced) { this.corr = 0; return; }
+    const m = this.midi, base = Math.floor(m), k = this.key, ok = this.ok; let best = -1, bd = 1e9;
+    for (let n = base - 3; n <= base + 4; n++) { if (!ok[(((n - k) % 12) + 12) % 12]) continue; const d = Math.abs(n - m); if (d < bd) { bd = d; best = n; } }
+    if (best < 0) { this.corr = 0; return; }
+    const pt = this.target;
+    if (pt >= 0 && pt !== best && ok[(((pt - k) % 12) + 12) % 12] && Math.abs(m - pt) - bd < 0.15) best = pt;
+    this.target = best; const c = best - m; this.corr = c > 2 ? 2 : c < -2 ? -2 : c; }
+  read(pos){ const i = Math.floor(pos), f = pos - i, b = this.buf, m = this.mask;
+    const xm = b[(i - 1) & m], x0 = b[i & m], x1 = b[(i + 1) & m], x2 = b[(i + 2) & m];
+    const c1 = 0.5 * (x1 - xm), c2 = xm - 2.5 * x0 + 2 * x1 - 0.5 * x2, c3 = 0.5 * (x2 - xm) + 1.5 * (x0 - x1);
+    return ((c3 * f + c2) * f + c1) * f + x0; }
+  shift(ratio){
+    const w = this.w, D = w - this.r;
+    if (!this.fading) { const P = this.P;
+      if (ratio > 1 && D - this.fadeLen * (ratio - 1) < this.dMin + 2) { this.r2 = this.r - P; this.fading = true; this.fpos = 0; }
+      else if (ratio < 1 && D > this.dMin + P + 2) { this.r2 = this.r + P; this.fading = true; this.fpos = 0; }
+      else if (!this.voiced && this.rms < this.gate && D > this.dMin + 48) { this.r2 = w - this.dMin - 2; this.fading = true; this.fpos = 0; } }
+    if (D < 3 || D > this.N - 8) { this.r = w - this.dMin; this.fading = false; }
+    let y = this.read(this.r); this.r += ratio;
+    if (this.fading) {
+      const g = 0.5 - 0.5 * Math.cos(Math.PI * (this.fpos + 0.5) / this.fadeLen);
+      y += (this.read(this.r2) - y) * g; this.r2 += ratio;
+      if (++this.fpos >= this.fadeLen) { this.r = this.r2; this.fading = false; } }
+    return y; }
+  process(ins, outs){
+    const inp = ins[0] && ins[0][0], L = outs[0][0], R = outs[0][1], n = L.length;
+    if (this.meas) { this.medir(inp, L, R, n); return true; }
+    const buf = this.buf, mask = this.mask, rec = this.rec, f0 = currentFrame; let pk = this.peak;
+    for (let i = 0; i < n; i++) {
+      const x = inp ? inp[i] : 0;
+      if (rec) { if (!rec.on && f0 + i >= rec.at) rec.on = true; if (rec.on) this.take(x); }
+      buf[this.w & mask] = x; this.w++;
+      const ax = x < 0 ? -x : x; if (ax > pk) pk = ax;
+      const y0 = this.b0 * x + this.z1; this.z1 = this.b1 * x - this.a1 * y0 + this.z2; this.z2 = this.b2 * x - this.a2 * y0;
+      if (++this.dph >= this.dec) { this.dph = 0; this.dbuf[this.dw & this.dmask] = y0; this.dw++; }
+      if (++this.hc >= 256) { this.hc = 0; this.detect(); }
+      if (++this.hf >= 128) { this.hf = 0; if (this.voiced) this.fine(); this.correction(); }
+      this.cs += (this.corr - this.cs) * this.alpha;
+      if (this.tune) { if (this.mix < 1) this.mix = Math.min(1, this.mix + this.mixStep); }
+      else if (this.mix > 0) this.mix = Math.max(0, this.mix - this.mixStep);
+      let y;
+      if (this.mix > 0) { const wet = this.shift(Math.exp(this.cs * 0.057762265046662105)); y = this.mix >= 1 ? wet : x + (wet - x) * this.mix; }
+      else { this.r = this.w - this.dMin; this.fading = false; y = x; }
+      let o = this.mon ? y * this.vol : 0;
+      if (o > 1) o = 1; else if (o < -1) o = -1;
+      L[i] = o; if (R) R[i] = o; }
+    this.peak = pk;
+    if (this.mix > 0 && this.voiced) { this.dAcc += this.w - this.r; this.dN++; }
+    if (++this.sc >= 16) { this.sc = 0;
+      this.port.postMessage({ type: 'st', peak: this.peak, voiced: this.voiced, midi: this.midi,
+        target: this.tune && this.voiced && this.target >= 0 ? this.target : null, delayMs: this.dN ? this.dAcc / this.dN / this.sr * 1000 : null });
+      this.peak = 0; this.dAcc = 0; this.dN = 0; }
+    return true; } }
 registerProcessor('cabina-in', CabinaIn);
 registerProcessor('cabina-cap', CabinaCap);
-registerProcessor('cabina-out', CabinaOut);`;
+registerProcessor('cabina-out', CabinaOut);
+registerProcessor('cabina-voz', CabinaVoz);`;
 const SEND_PORT = 47800, RETURN_PORTS = [47801,47802,47803,47804,47805,47806,47807,47808];
 let workletReady = null;
 function ensureWorklet(){
@@ -2083,14 +2309,382 @@ function stopRec(p){
   setTimeout(() => URL.revokeObjectURL(a.href), 10000);
   toast('Toma guardada en Descargas.', true);
 }
-// Cabecera de un WAV estéreo de 24 bit con "bytes" de audio detrás
-function wavHeader(bytes, sr){
+// Cabecera de un WAV de 24 bit (estéreo, o mono para las tomas de la cabina de voz) con "bytes" de audio detrás
+function wavHeader(bytes, sr, ch = 2){
   const v = new DataView(new ArrayBuffer(44));
   const str = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
   str(0,'RIFF'); v.setUint32(4, 36 + bytes, true); str(8,'WAVE'); str(12,'fmt ');
-  v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,2,true); v.setUint32(24,sr,true);
-  v.setUint32(28,sr*6,true); v.setUint16(32,6,true); v.setUint16(34,24,true); str(36,'data'); v.setUint32(40,bytes,true);
+  v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,ch,true); v.setUint32(24,sr,true);
+  v.setUint32(28,sr*3*ch,true); v.setUint16(32,3*ch,true); v.setUint16(34,24,true); str(36,'data'); v.setUint32(40,bytes,true);
   return v.buffer;
+}
+
+/* ---------- cabina de voz (14-12-2026) ---------- */
+// Grabar a alguien que está en su casa (con el iPhone y unos auriculares con cable) desde tu ordenador, como un
+// ingeniero en una cabina. Quien graba pulsa "Grabar voz" en la tarjeta de la otra persona y ella decide si acepta
+// (sin aceptar no pasa nada). Mientras dure, en su dispositivo:
+//  - el micro va sin filtros (sin reducción de ruido, cancelación de eco ni control de ganancia): es lo que se graba y
+//    lo que oyen los demás de la sala;
+//  - se puede escuchar a sí misma (casilla "Escucharme") con el autotune que ajusta quien graba (procesador
+//    "cabina-voz" del WORKLET: tonalidad, escala y velocidad);
+//  - la base que le mandas (por el canal de archivos, solo de quien ha aceptado) suena al grabar, y la toma se graba
+//    en su dispositivo, mono a 24 bit, sin pasar por internet: empieza justo con la base y con la latencia de ida y
+//    vuelta descontada (si la ha medido), así que cae a tiempo en tu DAW desde el principio del compás;
+//  - al parar, la toma te llega por el canal de archivos (cifrada de extremo a extremo, como todo) y sale en el chat
+//    para escucharla o descargarla. A ella también le queda en su chat.
+// Solo quien ella ha aceptado puede grabarla, mandarle bases o cambiarle el autotune. El volumen de su escucha y si
+// se escucha o no solo lo decide ella (nadie puede subirle el volumen de los auriculares desde fuera).
+const VOX_MAX = 95 * 1024 ** 2; // por debajo de los 100 MB de un archivo: unos 11 minutos a 48 kHz
+const VOX_ESCALAS = { cromatica: 'Cromática', mayor: 'Mayor', menor: 'Menor natural', armonica: 'Menor armónica', pentamenor: 'Pentatónica menor', pentamayor: 'Pentatónica mayor' };
+const VOX_NOTAS = ['Do', 'Do#', 'Re', 'Re#', 'Mi', 'Fa', 'Fa#', 'Sol', 'Sol#', 'La', 'La#', 'Si'];
+const VOX_EN = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+const VOX_NO = {
+  no: n => `${n} no quiere grabar ahora.`,
+  ocupado: n => `${n} está grabando con otra persona.`,
+  auto: n => `${n} ha dicho que no hace poco. Prueba más tarde.`,
+};
+const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+const fmtMs = x => x.toLocaleString('es-ES', { maximumFractionDigits: 1 }) + ' ms';
+const voxIng = new Map(); // a quién grabas tú: id → { p, el, take, st }
+function onVox(p, d){
+  const t = d.type;
+  if (t === 'vox-ask') voxAsked(p);
+  else if (t === 'vox-ok') voxOpened(p);
+  else if (t === 'vox-no') voxRefused(p, d.why);
+  else if (t === 'vox-st') voxState(p, d);
+  else if (t === 'vox-end') {
+    if (S.vox && S.vox.eng === p) voxQuit(false, `${p.name} ha cerrado la cabina de voz.`);
+    else if (voxIng.has(p.id)) voxDrop(p, `${p.name} ha cerrado la cabina de voz.`);
+  }
+  // Grabar y cambiar el autotune solo vale de quien se ha aceptado
+  else if (S.vox && S.vox.eng === p) {
+    if (t === 'vox-set') voxSet(d);
+    else if (t === 'vox-rec') { if (d.on === true) voxRecStart(d.take); else if (d.on === false) voxRecStop(); voxTell(); }
+  }
+}
+function voxGone(p){
+  if (S.voxAsk === p) { S.voxAsk = null; $('#voxAsk').hidden = true; }
+  if (S.vox && S.vox.eng === p) voxQuit(false, `${p.name} se ha ido: cabina de voz cerrada.`);
+  if (voxIng.has(p.id)) voxDrop(p);
+}
+function voxBox(){ $('#voxBox').hidden = !S.vox && !voxIng.size; layoutAside(); }
+
+/* Quien canta */
+function voxAsked(p){
+  if (S.vox) { if (S.vox.eng === p) { send(p.dc, { type: 'vox-ok' }); voxTell(); } else send(p.dc, { type: 'vox-no', why: 'ocupado' }); return; }
+  if (S.voxAsk) { if (S.voxAsk !== p) send(p.dc, { type: 'vox-no', why: 'ocupado' }); return; }
+  // Como con el control remoto: tras 3 negativas, o en los 30 s siguientes a cada una, se dice que no sin preguntar.
+  // Nadie puede insistir hasta que se acepte por cansancio o por error.
+  if ((p.voxNo || 0) >= 3 || Date.now() - (p.voxNoT || 0) < 30000) { send(p.dc, { type: 'vox-no', why: 'auto' }); return; }
+  S.voxAsk = p;
+  $('#voxAskName').textContent = p.name;
+  $('#voxAsk').hidden = false;
+}
+$('#voxYes').onclick = () => {
+  const p = S.voxAsk; S.voxAsk = null; $('#voxAsk').hidden = true;
+  if (S.ctx && S.ctx.state !== 'running') S.ctx.resume().catch(() => {}); // es un clic: aquí el audio arranca seguro
+  if (p && peers.get(p.id) === p && p.ok) voxOpen(p);
+};
+$('#voxNo').onclick = () => {
+  const p = S.voxAsk; S.voxAsk = null; $('#voxAsk').hidden = true;
+  if (!p) return;
+  p.voxNo = (p.voxNo || 0) + 1; p.voxNoT = Date.now();
+  send(p.dc, { type: 'vox-no', why: 'no' });
+};
+async function voxOpen(p){
+  if (S.vox) return;
+  const v = S.vox = { eng: p, node: null, src: null, beatG: null, beat: null, beatName: '', beatSrc: null, rec: null, lat: null,
+    measuring: false, sending: null, mon: false, vol: 0.8, set: {}, tick: 0, closed: false };
+  $('#voxVol').value = v.vol; fillRange($('#voxVol'));
+  voxPanel(); voxBox();
+  // Micro sin filtros: lo que se graba y lo que oyen los demás mientras dure
+  S.raw = true;
+  await switchTalk('audio', $('#mic2').value, $('#mic2'));
+  try { await ensureWorklet(); } catch (e) { voxQuit(true, 'No se pudo abrir la cabina de voz: ' + e.message); return; }
+  if (S.vox !== v) return;
+  v.node = new AudioWorkletNode(S.ctx, 'cabina-voz', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2], channelCount: 1, channelCountMode: 'explicit' });
+  v.node.port.onmessage = e => voxMsg(v, e.data);
+  v.node.connect(S.ctx.destination);
+  v.beatG = S.ctx.createGain(); v.beatG.gain.value = v.vol; v.beatG.connect(S.ctx.destination);
+  voxWire();
+  v.node.port.postMessage({ type: 'set', mon: v.mon, vol: v.vol });
+  send(p.dc, { type: 'vox-ok' });
+  voxPanel(); voxTell();
+}
+// El micro que va a la cabina: el de la sala (sin filtros); se vuelve a conectar si cambia (otro micro, auriculares)
+function voxWire(){
+  const v = S.vox; if (!v || !v.node) return;
+  if (v.src) { try { v.src.disconnect(); } catch {} v.src = null; }
+  const t = micRaw(); if (!t) return;
+  v.src = S.ctx.createMediaStreamSource(new MediaStream([t]));
+  v.src.connect(v.node);
+}
+function voxQuit(notify, msg){
+  const v = S.vox; if (!v) return;
+  S.vox = null; v.closed = true;
+  clearInterval(v.tick);
+  if (notify) send(v.eng.dc, { type: 'vox-end' });
+  if (v.rec) voxRecStop(v); else voxFree(v); // si estaba grabando, la toma se termina y se queda en tu chat
+  if (v.src) { try { v.src.disconnect(); } catch {} v.src = null; }
+  if (v.beatG) v.beatG.disconnect();
+  S.raw = false;
+  if (S.talk) switchTalk('audio', $('#mic2').value, $('#mic2')); // vuelve el micro con sus filtros
+  voxPanel(); voxBox();
+  if (msg) toast(msg, true);
+}
+function voxFree(v){ if (v.node) { v.node.port.onmessage = null; try { v.node.disconnect(); } catch {} v.node = null; } }
+function voxSet(d){
+  const v = S.vox, m = {};
+  if (typeof d.tune === 'boolean') m.tune = d.tune;
+  if (Number.isInteger(d.key) && d.key >= 0 && d.key < 12) m.key = d.key;
+  if (typeof d.scale === 'string' && own(VOX_ESCALAS, d.scale)) m.scale = d.scale;
+  if (typeof d.speed === 'number' && d.speed >= 0 && d.speed <= 400) m.speed = d.speed;
+  Object.assign(v.set, m);
+  if (v.node) v.node.port.postMessage({ type: 'set', ...m });
+  voxPanel();
+}
+function voxMsg(v, m){
+  if (!m) return;
+  if (m.type === 'pcm') {
+    const r = v.rec; if (!r || !(m.b instanceof ArrayBuffer)) return;
+    r.parts.push(m.b); r.bytes += m.b.byteLength;
+    if (r.parts.length >= 100) { r.blobs.push(new Blob(r.parts)); r.parts = []; }
+    if (r.bytes >= VOX_MAX && !r.stopping) { voxRecStop(v); toast('La toma ha llegado al máximo (unos 11 minutos) y se ha guardado.', true, 8000); }
+  } else if (m.type === 'end') voxRecDone(v);
+  else if (S.vox !== v) return;
+  else if (m.type === 'st') voxMeter(v, m);
+  else if (m.type === 'measured') voxMeasured(v, m);
+}
+async function voxFileIn(p, m, blob, name){
+  const v = S.vox;
+  if (m.vox === 'base' && v && v.eng === p && /^audio\//.test(blob.type)) {
+    // Solo se lee la base de quien has aceptado (lo que manda cualquier otro no se abre solo)
+    try {
+      const buf = await S.ctx.decodeAudioData(await blob.arrayBuffer());
+      if (S.vox !== v) return;
+      v.beat = buf; v.beatName = name;
+      toast(`Base lista: ${name}`, true);
+      voxTell();
+    } catch { voxTell('No se pudo leer la base'); toast('No se pudo leer la base: prueba con un WAV o un MP3.'); }
+  } else if (m.vox === 'toma' && voxIng.has(p.id)) {
+    const o = voxIng.get(p.id), n = Number.isInteger(m.take) ? m.take : 0;
+    o.got = (o.got || 0) + 1; voxCard(o);
+    toast(`Ha llegado ${n ? 'la toma ' + n : 'una toma'} de ${p.name}: está en el chat.`, true);
+  }
+}
+function voxRecStart(take){
+  const v = S.vox; if (!v || !v.node || v.rec || v.measuring) return;
+  take = Math.max(1, Math.min(9999, (take | 0) || 1));
+  const sr = S.ctx.sampleRate;
+  let at = 0;
+  if (v.beat) {
+    // La base empieza en un fotograma exacto y la toma, una ida y vuelta después: lo que tarda la base en llegar a
+    // los auriculares y la voz en volver del micro. Así la toma y la base empiezan juntas.
+    const f = Math.ceil((S.ctx.currentTime + 0.3) * sr);
+    const b = v.beatSrc = S.ctx.createBufferSource(); b.buffer = v.beat; b.connect(v.beatG); b.start(f / sr);
+    at = f + Math.round((v.lat || 0) / 1000 * sr);
+  }
+  v.rec = { take, parts: [], blobs: [], bytes: 0, t0: Date.now(), lat: v.beat ? v.lat : null, stopping: false };
+  v.node.port.postMessage({ type: 'rec', at });
+  clearInterval(v.tick); v.tick = setInterval(voxTell, 1000);
+  voxPanel(); voxTell();
+}
+function voxRecStop(v = S.vox){
+  if (!v || !v.rec || v.rec.stopping) return;
+  v.rec.stopping = true;
+  if (v.beatSrc) { try { v.beatSrc.stop(); } catch {} v.beatSrc.disconnect(); v.beatSrc = null; }
+  clearInterval(v.tick);
+  if (v.node) v.node.port.postMessage({ type: 'stop' });
+  if (!v.closed) { voxPanel(); voxTell(); }
+}
+function voxRecDone(v){
+  const r = v.rec; v.rec = null;
+  if (v.closed) voxFree(v);
+  if (!r || !r.bytes) { if (!v.closed) { voxPanel(); voxTell(); } return; }
+  const name = `toma-${r.take}-${slug(S.name) || 'voz'}.wav`;
+  const file = new File([wavHeader(r.bytes, S.ctx.sampleRate, 1), ...r.blobs, ...r.parts], name, { type: 'audio/wav' });
+  const ui = fileMsg('Tú', name, file.size, true), p = v.eng;
+  ui.ready(URL.createObjectURL(file), file.type);
+  if (v.closed || peers.get(p.id) !== p || !p.ok) { ui.status('Guardada aquí: pulsa para descargarla'); return; }
+  v.sending = 0; voxPanel(); voxTell();
+  let last = 0;
+  sendFile(p.id, file, x => {
+    if (x < 0) { ui.fail(`No le llegó a ${p.name}: pulsa para descargarla`); v.sending = null; if (S.vox === v) { voxPanel(); voxTell(`No llegó la toma ${r.take}`); } return; }
+    if (x >= 1) { ui.status(`Enviada a ${p.name}`); v.sending = null; if (S.vox === v) { voxPanel(); voxTell(); } return; }
+    ui.status(`Enviando… ${Math.floor(x * 100)} %`, x); v.sending = x;
+    if (S.vox === v && Date.now() - last > 1000) { last = Date.now(); voxPanel(); voxTell(); }
+  }, { vox: 'toma', take: r.take, lat: r.lat });
+}
+// Medir la latencia de ida y vuelta en el propio dispositivo: pitidos por los auriculares y el micro escuchándolos
+function voxMeasure(){
+  const v = S.vox; if (!v || !v.node || v.rec || v.measuring) return;
+  v.measuring = true; voxPanel(); voxTell();
+  $('#voxTip').hidden = false;
+  // Unos segundos para pegar un auricular al micro
+  setTimeout(() => { if (S.vox === v && v.measuring && v.node) v.node.port.postMessage({ type: 'measure', count: 8, interval: 0.5, level: 0.5 }); }, 2500);
+}
+function voxMeasured(v, m){
+  v.measuring = false; $('#voxTip').hidden = true;
+  const r = vozLatencia(m.buf, m.emits, m.chirp, m.sr);
+  if (r.ok) { v.lat = Math.round(r.ms * 10) / 10; toast(`Latencia de ida y vuelta: ${fmtMs(v.lat)}. Las tomas ya van a tiempo.`, true, 6000); }
+  else toast('No se han oído los pitidos: pega un auricular al micro, sube el volumen y repite.', false, 7000);
+  voxPanel(); voxTell();
+}
+// Correlación de cada pitido con lo grabado: el retardo del pico es la ida y vuelta. Solo vale si la mayoría coincide.
+function vozLatencia(buf, emits, chirp, sr){
+  const L = chirp.length, maxLag = Math.floor(0.45 * sr), corr = new Float32Array(maxLag + 1), ms = [];
+  let ce = 0; for (let k = 0; k < L; k++) ce += chirp[k] * chirp[k];
+  for (const e of emits) {
+    const end = Math.min(maxLag, buf.length - L - e); if (end <= 0) continue;
+    let best = 0, lag0 = -1;
+    for (let lag = 0; lag <= end; lag++) {
+      let s = 0; const o = e + lag;
+      for (let k = 0; k < L; k++) s += chirp[k] * buf[o + k];
+      const a = s < 0 ? -s : s; corr[lag] = a;
+      if (a > best) { best = a; lag0 = lag; }
+    }
+    if (lag0 < 0) continue;
+    let side = 0, se = 0;
+    for (let lag = 0; lag <= end; lag++) if (Math.abs(lag - lag0) > L && corr[lag] > side) side = corr[lag];
+    for (let k = 0; k < L; k++) { const x = buf[e + lag0 + k]; se += x * x; }
+    if (best / Math.sqrt(ce * se + 1e-30) > 0.2 && (!side || best / side > 2)) ms.push(lag0 / sr * 1000);
+  }
+  ms.sort((a, b) => a - b);
+  const mid = v => v.length % 2 ? v[v.length >> 1] : (v[v.length / 2 - 1] + v[v.length / 2]) / 2;
+  if (!ms.length) return { ok: false };
+  const med = mid(ms), inl = ms.filter(x => Math.abs(x - med) <= 1.5);
+  return inl.length >= Math.min(3, emits.length) ? { ok: true, ms: mid(inl), n: inl.length } : { ok: false };
+}
+// Lo que ve quien graba (cada segundo mientras graba, y en cada cambio)
+function voxTell(err){
+  const v = S.vox; if (!v) return;
+  const r = v.rec, mic = micRaw();
+  send(v.eng.dc, { type: 'vox-st', rec: !!r && !r.stopping, take: r ? r.take : 0, secs: r ? Math.floor((Date.now() - r.t0) / 1000) : 0,
+    sending: v.sending, base: v.beatName || null, dur: v.beat ? Math.round(v.beat.duration) : 0, lat: v.lat, mon: v.mon,
+    muted: !!mic && !mic.enabled, measuring: v.measuring, err: err || null });
+  if (!r) voxPanel();
+}
+function voxMeter(v, m){
+  $('#voxLvl').style.width = Math.max(0, Math.min(100, ((m.peak > 0 ? 20 * Math.log10(m.peak) : -90) + 60) / 60 * 100)) + '%';
+  $('#voxNote').textContent = m.voiced ? VOX_NOTAS[((Math.round(m.midi) % 12) + 12) % 12] + (m.target != null ? ' → ' + VOX_NOTAS[((m.target % 12) + 12) % 12] : '') : '';
+}
+// Panel de quien canta (en el lateral) y aviso fijo arriba: siempre se ve que hay una cabina abierta y si se graba
+function voxPanel(){
+  const v = S.vox, me = $('#voxMe'), hud = $('#voxHud');
+  me.hidden = hud.hidden = !v;
+  document.body.classList.toggle('voxOn', !!v);
+  if (!v) return;
+  const r = v.rec, eng = v.eng.name, s = v.set;
+  const st = v.measuring ? 'Midiendo la latencia…' : r && !r.stopping ? `Grabando la toma ${r.take}` : v.sending != null ? `Enviando la toma… ${Math.floor(v.sending * 100)} %` : `${eng} te graba`;
+  $('#voxMeSt').textContent = st;
+  $('#voxHudT').textContent = r && !r.stopping ? `${eng} te está grabando · toma ${r.take}` : `Cabina de voz con ${eng}`;
+  me.classList.toggle('rec', !!r && !r.stopping); hud.classList.toggle('rec', !!r && !r.stopping);
+  const tune = s.tune === false ? 'Autotune apagado' : `Autotune: ${VOX_NOTAS[s.key ?? 9]} ${(VOX_ESCALAS[s.scale] || 'Cromática').toLowerCase()}`;
+  $('#voxMeSub').textContent = [v.beat ? `Base: ${v.beatName}` : 'Sin base todavía', tune, v.lat != null ? `Latencia ${fmtMs(v.lat)}` : 'Latencia sin medir'].join(' · ');
+  $('#voxMon').checked = v.mon;
+  $('#voxMeas').disabled = !!r || v.measuring || !v.node;
+}
+$('#voxMon').onchange = e => { const v = S.vox; if (!v) return; v.mon = e.target.checked; if (v.node) v.node.port.postMessage({ type: 'set', mon: v.mon }); voxTell(); };
+$('#voxVol').oninput = e => { const v = S.vox; if (!v) return; v.vol = Math.max(0, Math.min(1.2, +e.target.value)); if (v.node) v.node.port.postMessage({ type: 'set', vol: v.vol }); if (v.beatG) v.beatG.gain.value = v.vol; };
+$('#voxMeas').onclick = voxMeasure;
+$('#voxEnd').onclick = () => voxQuit(true, 'Has cerrado la cabina de voz.');
+$('#voxHud').onclick = () => { $('#voxBox').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); };
+
+/* Quien graba */
+function voxAskTo(p){
+  if (!p.ok) return;
+  const o = voxIng.get(p.id);
+  if (o) { o.el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); return; }
+  if (p.voxWait && Date.now() - p.voxWait < 30000) { toast(`Esperando a que ${p.name} acepte…`); return; }
+  p.voxWait = Date.now();
+  send(p.dc, { type: 'vox-ask' });
+  toast(`Esperando a que ${p.name} acepte que la grabes…`, true);
+}
+// El motivo llega de la red: solo vale si es uno de los nuestros (con "__proto__" o "toString" daba error o basura)
+function voxRefused(p, why){ if (!p.voxWait) return; p.voxWait = 0; toast((typeof why === 'string' && own(VOX_NO, why) ? VOX_NO[why] : VOX_NO.no)(p.name), false, 6000); }
+function voxOpened(p){
+  if (voxIng.has(p.id) || !p.voxWait) return; // solo si se lo has pedido tú
+  p.voxWait = 0;
+  const el = document.createElement('div'); el.className = 'voxin';
+  el.innerHTML = `<div class="head"><i class="livedot"></i><b></b><span class="vst mono"></span></div>
+    <div class="vbtns"><button class="btn sm rec vrec" type="button">● Grabar</button><button class="btn sm vbase" type="button" title="Mandarle la base (WAV o MP3) para grabar encima">Base…</button><input type="file" accept="audio/*" hidden></div>
+    <div class="info vinfo"></div>
+    <label class="chk"><input type="checkbox" class="vtune"> Autotune en su escucha</label>
+    <div class="vtwo"><select class="vkey" aria-label="Tonalidad"></select><select class="vscale" aria-label="Escala"></select></div>
+    <div class="line"><span class="lbl">Robot</span><input type="range" class="vspeed" min="0" max="200" step="1" aria-label="Velocidad del autotune"><span class="lbl r">Natural</span></div>
+    <button class="linkbtn vend" type="button">Cerrar la cabina</button>`;
+  el.querySelector('b').textContent = p.name;
+  const key = el.querySelector('.vkey'), scale = el.querySelector('.vscale'), speed = el.querySelector('.vspeed'), tune = el.querySelector('.vtune');
+  key.innerHTML = VOX_NOTAS.map((n, i) => `<option value="${i}">${n} (${VOX_EN[i]})</option>`).join('');
+  scale.innerHTML = Object.entries(VOX_ESCALAS).map(([k, n]) => `<option value="${k}">${n}</option>`).join('');
+  const set = Object.assign({ tune: true, key: 9, scale: 'cromatica', speed: 10 }, prefs.vox || {});
+  tune.checked = set.tune !== false; key.value = set.key; scale.value = own(VOX_ESCALAS, set.scale) ? set.scale : 'cromatica'; speed.value = set.speed; fillRange(speed);
+  const o = { p, el, take: 0, got: 0, st: {} };
+  const push = () => {
+    const s = { tune: tune.checked, key: +key.value, scale: scale.value, speed: +speed.value };
+    prefs.vox = s; savePrefs(); send(p.dc, { type: 'vox-set', ...s });
+  };
+  [tune, key, scale].forEach(x => x.onchange = push);
+  speed.oninput = () => { clearTimeout(o.sp); o.sp = setTimeout(push, 120); };
+  el.querySelector('.vrec').onclick = () => {
+    if (o.st.measuring) return;
+    if (o.st.rec) send(p.dc, { type: 'vox-rec', on: false });
+    else send(p.dc, { type: 'vox-rec', on: true, take: ++o.take });
+    // Hasta que conteste su dispositivo (o 3 s, si no contesta)
+    const b = el.querySelector('.vrec'); b.disabled = true; setTimeout(() => { b.disabled = !!o.st.measuring; }, 3000);
+  };
+  const file = el.querySelector('input[type=file]');
+  el.querySelector('.vbase').onclick = () => file.click();
+  file.onchange = () => { const f = file.files[0]; file.value = ''; if (f) voxSendBase(o, f); };
+  el.querySelector('.vend').onclick = () => { send(p.dc, { type: 'vox-end' }); voxDrop(p, `Cabina de voz con ${p.name} cerrada.`); };
+  voxIng.set(p.id, o);
+  $('#voxList').append(el); voxBox();
+  push(); voxCard(o);
+  toast(`${p.name} ha aceptado. Mándale la base y graba cuando quieras.`, true, 6000);
+}
+function voxSendBase(o, f){
+  if (!/^audio\//.test(f.type)) { toast('La base tiene que ser un audio (WAV o MP3).'); return; }
+  if (f.size > FILE_MAX) { toast(`${f.name} pesa ${fmtSize(f.size)}: el límite es 100 MB por archivo.`); return; }
+  const ui = fileMsg('Tú', f.name, f.size, true);
+  ui.ready(URL.createObjectURL(f), f.type);
+  o.baseUp = 0; voxCard(o);
+  sendFile(o.p.id, f, x => {
+    if (x < 0) { ui.fail('No llegó'); o.baseUp = null; toast(`La base no le llegó a ${o.p.name}.`); }
+    else if (x >= 1) { ui.status(`Base para ${o.p.name}`); o.baseUp = null; }
+    else { ui.status(`Enviando… ${Math.floor(x * 100)} %`, x); o.baseUp = x; }
+    voxCard(o);
+  }, { vox: 'base' });
+}
+function voxState(p, d){
+  const o = voxIng.get(p.id); if (!o) return;
+  const txt = x => typeof x === 'string' ? clean(x).trim().slice(0, 120) : null;
+  const prevErr = o.st.err;
+  o.st = {
+    rec: d.rec === true, take: Number.isInteger(d.take) ? Math.max(0, Math.min(9999, d.take)) : 0,
+    secs: Number.isInteger(d.secs) ? Math.max(0, Math.min(86400, d.secs)) : 0,
+    sending: typeof d.sending === 'number' && d.sending >= 0 && d.sending <= 1 ? d.sending : null,
+    base: txt(d.base), dur: typeof d.dur === 'number' && d.dur > 0 && d.dur < 86400 ? d.dur : 0,
+    lat: typeof d.lat === 'number' && d.lat > 0 && d.lat < 2000 ? d.lat : null,
+    mon: d.mon === true, muted: d.muted === true, measuring: d.measuring === true, err: txt(d.err),
+  };
+  if (o.st.err && o.st.err !== prevErr) toast(`${p.name}: ${o.st.err}`);
+  voxCard(o);
+}
+function voxCard(o){
+  const s = o.st, el = o.el, b = el.querySelector('.vrec');
+  el.querySelector('.vst').textContent = s.measuring ? 'midiendo…' : s.rec ? `● ${s.take} · ${mmss(s.secs)}` : s.sending != null ? `enviando ${Math.floor(s.sending * 100)} %` : 'lista';
+  el.classList.toggle('rec', s.rec);
+  b.disabled = s.measuring; b.classList.toggle('on', s.rec); b.textContent = s.rec ? '■ Parar' : '● Grabar';
+  b.title = s.rec ? 'Parar y recibir la toma' : 'Grabar una toma: su dispositivo empieza la base y graba';
+  const base = o.baseUp != null ? `Mandando la base… ${Math.floor(o.baseUp * 100)} %` : s.base ? `Base: ${s.base} (${mmss(s.dur)})` : 'Sin base: mándale una con Base…';
+  el.querySelector('.vinfo').textContent = [base,
+    s.lat != null ? `latencia ${fmtMs(s.lat)}` : 'latencia sin medir (que la mida desde su panel)',
+    s.mon ? 'se escucha' : 'no se escucha', s.muted ? 'tiene el micro silenciado' : '', o.got ? `${o.got} ${o.got === 1 ? 'toma recibida' : 'tomas recibidas'}` : ''].filter(Boolean).join(' · ');
+}
+function voxDrop(p, msg){
+  const o = voxIng.get(p.id); if (!o) return;
+  voxIng.delete(p.id); o.el.remove(); clearTimeout(o.sp); voxBox();
+  if (msg) toast(msg, true);
 }
 
 /* ---------- vídeo ---------- */
@@ -2113,8 +2707,10 @@ function addTile(p){
     + '<span class="tag"><i class="net mid" title="Conectando…"></i><span class="nm"></span><span class="ms mono"></span></span>'
     + `<span class="mut" title="Micro silenciado">${svg('micOff')}</span>`
     + '<div class="tctl"><input type="range" class="vol" min="0" max="1" step="0.01" value="1" aria-label="Volumen de su voz" title="Volumen de su voz (solo para ti)">'
+    + '<button class="btn sm voxb" type="button" title="Grabar su voz desde aquí (tiene que aceptarlo)">Grabar voz</button>'
     + '<button class="btn sm danger kick">Echar</button></div>';
   t.querySelector('.kick').onclick = () => kick(p.id);
+  t.querySelector('.voxb').onclick = () => voxAskTo(p);
   t.querySelector('.vol').oninput = e => { const v = +e.target.value; t.querySelector('video').volume = v; vols[p.name] = v; saveVols(); };
   p.tile = t; setName(p, p.name); $('#grid').append(t);
 }
@@ -2202,8 +2798,18 @@ setInterval(() => peers.forEach(async p => {
       (relay ? 'Conectado a través de un servidor de relevo' : 'Conexión directa') + (rtt != null ? ` · ida y vuelta ${rtt} ms` : ''));
   } catch {}
 }), 2000);
-// Cambiar de cámara o micro dentro de la sala sin cortar la llamada
-async function switchTalk(kind, id, sel){
+// Cambiar de cámara o micro dentro de la sala sin cortar la llamada.
+// Los cambios van de uno en uno (15-12-2026). Si dos se solapaban (la cabina de voz que se cierra mientras el micro se
+// reabre sin filtros, o dos cambios de dispositivo seguidos), los dos partían de la misma pista vieja y quedaban dos
+// pistas de micro vivas: la sala oía la última en abrirse (aunque fuera la de la cabina, sin filtros) y el botón de
+// silenciar apagaba la otra.
+const talkQueue = {};
+function switchTalk(kind, id, sel){
+  const run = (talkQueue[kind] || Promise.resolve()).then(() => switchTalkNow(kind, id, sel));
+  talkQueue[kind] = run.catch(() => {});
+  return run;
+}
+async function switchTalkNow(kind, id, sel){
   const dog = kind === 'video' && !!S.dog;
   if (dog) stopDog(true);
   const old = kind === 'video' ? S.talk.getVideoTracks()[0] : S.talk.getAudioTracks()[0];
@@ -2221,7 +2827,7 @@ async function switchTalk(kind, id, sel){
   }
   if (old) { if (track) track.enabled = kind === 'video' || old.enabled; S.talk.removeTrack(old); old.stop(); }
   if (track) S.talk.addTrack(track);
-  if (kind === 'audio') watchMic(); else if (track) track.onended = () => followDevices();
+  if (kind === 'audio') { watchMic(); if (S.vox) voxWire(); } else if (track) track.onended = () => followDevices();
   sel.dataset.cur = id;
   if (kind === 'video') prefs.cam = id; else prefs.mic = id;
   savePrefs();
@@ -2652,7 +3258,7 @@ function onCtl(p, d){
     return;
   }
   if (d.type === 'ctl-ok') { if (S.ctlAsk === p) { S.ctlAsk = null; S.ctlOf = p; ctlButton(); toast(`Controlas el ordenador de ${p.name}. Pulsa en su pantalla para empezar.`, true, 6000); } return; }
-  if (d.type === 'ctl-no') { if (S.ctlAsk === p) { S.ctlAsk = null; ctlButton(); toast((CTL_NO[d.reason] || CTL_NO.no)(p.name), false, 7000); } return; }
+  if (d.type === 'ctl-no') { if (S.ctlAsk === p) { S.ctlAsk = null; ctlButton(); toast((typeof d.reason === 'string' && own(CTL_NO, d.reason) ? CTL_NO[d.reason] : CTL_NO.no)(p.name), false, 7000); } return; }
   if (d.type === 'ctl-end') {
     if (S.ctl && S.ctl.p === p) { endCtl(false); toast(`${p.name} ha dejado el control.`, true); }
     if (S.ctlOf === p) { ctlRelease(false); toast(`${p.name} te ha quitado el control.`); }
@@ -2780,7 +3386,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') { closePops(
 // abre y se cierra con su botón. Con él cerrado, los mensajes nuevos se cuentan en el botón.
 // (Del 27 al 28-10-2026 se cerraba solo tras 30 s sin tocarlo; se quitó porque molestaba.)
 function layoutAside(){
-  const show = !$('#chatBox').hidden || !$('#dawBox').hidden;
+  const show = !$('#chatBox').hidden || !$('#dawBox').hidden || !$('#voxBox').hidden;
   $('aside').hidden = !show; $('.layout').classList.toggle('solo', !show);
 }
 let unread = 0;
@@ -2964,8 +3570,9 @@ function sendFiles(files){
     show();
   }
 }
-function sendFile(id, f, progress){
-  const c = S.peer.connect(id, { reliable: true, serialization: 'raw', metadata: { kind: 'file', name: f.name, size: f.size, type: f.type } });
+// extra: datos de más para quien recibe (la cabina de voz marca así la base y las tomas)
+function sendFile(id, f, progress, extra){
+  const c = S.peer.connect(id, { reliable: true, serialization: 'raw', metadata: { ...extra, kind: 'file', name: f.name, size: f.size, type: f.type } });
   let off = 0;
   c.on('open', async () => {
     const dc = c.dataChannel;
@@ -3013,7 +3620,9 @@ function wireFileIn(c){
     if (got < size) return;
     done = true; uncount(); c.close();
     ui.status('Pulsa para descargar');
-    ui.ready(URL.createObjectURL(new Blob(parts, { type })), type); parts.length = 0;
+    const blob = new Blob(parts, { type });
+    ui.ready(URL.createObjectURL(blob), type); parts.length = 0;
+    if (m.vox === 'base' || m.vox === 'toma') voxFileIn(p, m, blob, name);
   });
   c.on('close', () => { uncount(); if (!done) { parts.length = 0; p.filesGot -= size; ui.fail('Se cortó antes de terminar'); } });
   c.on('error', () => {});
