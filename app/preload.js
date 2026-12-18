@@ -24,8 +24,11 @@ contextBridge.exposeInMainWorld('CABINA_APP', {
   // Aviso flotante mientras se comparte la pantalla (app/compartir.js): sustituye al de la página (hud), con su
   // casilla de audio del sistema y "Dejar de compartir"
   hud: true,
-  sharing: (on, info) => ipcRenderer.send('share:state', !!on, { audio: !!(info && info.audio), warn: String((info && info.warn) || '').slice(0, 200) }),
+  // lock: el audio del sistema ya va con Emitir DAW, así que la casilla del aviso se apaga
+  sharing: (on, info) => ipcRenderer.send('share:state', !!on, { audio: !!(info && info.audio), warn: String((info && info.warn) || '').slice(0, 200), lock: !!(info && info.lock) }),
   onShareStop: cb => ipcRenderer.on('share:stop', () => cb()),
+  // Enlaces cabina:// a una sala (main.js): llegan ya convertidos en la dirección de la web y la página decide
+  onRoomLink: cb => { ipcRenderer.on('sala:abrir', (e, url) => cb(String(url))); ipcRenderer.send('sala:lista'); },
   // Si la ventana se ve (minimizada u oculta, no): con backgroundThrottling apagado la página no lo sabe, y así
   // deja de dibujar lo que solo sirve para verse (los medidores)
   onVisibility: cb => ipcRenderer.on('ventana:visible', (e, v) => cb(!!v)),
@@ -33,6 +36,8 @@ contextBridge.exposeInMainWorld('CABINA_APP', {
     supported: ipcRenderer.sendSync('sysaudio:supported'),
     start: cb => { audioCb = cb; return ipcRenderer.invoke('sysaudio:start'); },
     stop: () => { audioCb = null; if (audioPort) { audioPort.close(); audioPort = null; } ipcRenderer.send('sysaudio:stop'); },
+    // Windows: la próxima petición de compartir es solo para el audio del sistema (Emitir DAW), sin elegir pantalla
+    ...(process.platform === 'win32' ? { loopback: () => ipcRenderer.invoke('sysaudio:loopback') } : {}),
   },
 });
 ipcRenderer.on('fullscreen', (e, on) => document.documentElement.classList.toggle('app-full', on));

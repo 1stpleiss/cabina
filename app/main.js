@@ -36,6 +36,34 @@ app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 
 if (!app.requestSingleInstanceLock()) app.quit();
 
+// Enlaces cabina:// (18-12-2026): la web, al abrir el enlace de una sala en el navegador, se lo pasa a la app si está
+// instalada (un enlace https no puede abrir la app sin una cuenta de desarrollador de Apple). Solo se acepta lo que
+// lleva el enlace de Invitar, con su formato: el nombre de la sala, si tiene contraseña y su llave. Nada más (ni
+// "entrar", ni el nombre, ni el DAW): un enlace no puede hacer que la app entre sola en una sala ni cambiar nada, solo
+// dejar la sala puesta en la portada, como el enlace en el navegador. En Mac lo registra el Info.plist (protocols en
+// package.json); en Windows, la app al arrancar (solo la instalada: en desarrollo no se toca el sistema).
+if (app.isPackaged) app.setAsDefaultProtocolClient('cabina');
+function salaDe(raw){
+  let u; try { u = new URL(String(raw)); } catch { return null; }
+  const sala = u.protocol === 'cabina:' && u.searchParams.get('sala');
+  if (!sala || !/^[a-z0-9][a-z0-9-]{0,39}$/.test(sala)) return null;
+  const priv = u.searchParams.get('privada') === '1', k = /^#k=([A-Za-z0-9_-]{16,64})$/.exec(u.hash);
+  return WEB + '?' + new URLSearchParams(priv ? { sala, privada: '1' } : { sala }) + (priv && k ? '#k=' + k[1] : '');
+}
+let pendiente = null, salaLista = false; // sala que llega antes de la ventana; si la página ya sabe recibirlas
+function abrirSala(raw){
+  const url = salaDe(raw);
+  if (!url) return;
+  if (!win || win.isDestroyed()) { pendiente = url; return; }
+  if (win.isMinimized()) win.restore();
+  win.show(); win.focus();
+  // La página decide (si ya estás en otra sala, pregunta antes de salir); si no sabe, se carga la sala
+  if (salaLista) win.webContents.send('sala:abrir', url); else win.loadURL(url);
+}
+const enlaceEn = argv => argv.find(a => /^cabina:/i.test(a));
+app.on('open-url', (e, url) => { e.preventDefault(); abrirSala(url); }); // Mac
+if (enlaceEn(process.argv)) pendiente = salaDe(enlaceEn(process.argv)); // Windows, al abrir la app con el enlace
+
 // Todas las páginas de la app, aisladas del sistema (sandbox), aunque alguna ventana se olvide de pedirlo (3-12-2026)
 app.enableSandbox();
 
@@ -95,7 +123,11 @@ function createWindow(){
     if (isMain && code !== -3) win.loadFile(path.join(__dirname, 'offline.html'), { query: { web: WEB } });
   });
 
-  win.loadURL(WEB);
+  // La página avisa de que sabe recibir enlaces de sala (preload, onRoomLink); al cambiar de página, vuelve a empezar
+  win.webContents.on('did-start-navigation', (ev, url, inPlace, isMain) => { if (isMain && !inPlace) salaLista = false; });
+
+  win.loadURL(pendiente || WEB);
+  pendiente = null;
 }
 
 // Permisos: solo para la web de Cabina y solo los que usa (micro y cámara, compartir pantalla, pantalla completa,
@@ -114,6 +146,14 @@ function permissions(){
   // reiniciar la app y, sin firma de Apple, se pierde con cada actualización (por eso no se podía compartir).
   // En Windows y Macs anteriores, ventana propia para elegir pantalla o ventana (el DAW).
   s.setDisplayMediaRequestHandler(async (req, cb) => {
+    // Solo el audio del sistema (Emitir DAW → Audio del sistema, en Windows): sin elegir nada. Electron pide un
+    // vídeo; se le da el de la propia ventana de Cabina, que la web tira nada más recibirlo (no sale del ordenador),
+    // y el audio de todo el ordenador (loopback; la web pide dejar fuera lo que suena en Cabina)
+    const solo = soloAudio > Date.now(); soloAudio = 0;
+    if (solo && process.platform === 'win32' && req.audioRequested && req.frame && ours(req.frame.url)) {
+      try { cb({ video: req.frame, audio: 'loopback' }); } catch {}
+      return;
+    }
     const id = await pickSource();
     const src = id && (await desktopCapturer.getSources({ types: ['screen', 'window'] })).find(x => x.id === id);
     control.setDisplay(src && src.id.startsWith('screen:') ? src.display_id : null); // para el control remoto
@@ -124,6 +164,14 @@ function permissions(){
     try { src ? cb({ video: src, ...audio }) : cb({}); } catch {}
   }, { useSystemPicker: true });
 }
+
+// Emitir DAW → Audio del sistema en Windows avisa antes de pedirlo (preload, systemAudio.loopback): vale para la
+// siguiente petición de compartir, si llega en 5 s
+let soloAudio = 0;
+ipcMain.handle('sysaudio:loopback', e => {
+  if (process.platform === 'win32' && win && !win.isDestroyed() && e.sender === win.webContents) soloAudio = Date.now() + 5000;
+  return true;
+});
 
 let picking = null;
 async function pickSource(){
@@ -182,7 +230,11 @@ function menu(){
   ]));
 }
 
-app.on('second-instance', () => { if (win) { if (win.isMinimized()) win.restore(); win.focus(); } });
+app.on('second-instance', (e, argv) => {
+  if (enlaceEn(argv || [])) { abrirSala(enlaceEn(argv)); return; } // Windows, con la app ya abierta
+  if (win) { if (win.isMinimized()) win.restore(); win.focus(); }
+});
+ipcMain.on('sala:lista', e => { if (win && !win.isDestroyed() && e.sender === win.webContents) salaLista = true; });
 ipcMain.on('app:version', e => { e.returnValue = app.getVersion(); });
 ipcMain.on('plugins:check', e => { if (win && e.sender === win.webContents) plugins.check(true); });
 app.whenReady().then(() => { permissions(); menu(); createWindow(); updater.start(() => win); plugins.start(() => win); control.setup(() => win); compartir.setup(() => win); audioSistema.setup(() => win); });

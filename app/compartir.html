@@ -21,6 +21,7 @@ b{font-weight:600}
 label,button{-webkit-app-region:no-drag}
 label{display:flex;align-items:center;gap:7px;cursor:pointer}
 input{width:16px;height:16px;margin:0;accent-color:#2f4be3;cursor:pointer}
+label:has(input:disabled),input:disabled{opacity:.5;cursor:default}
 .warn{font-size:12px;color:#ffb487;white-space:normal;max-width:260px}
 .stop{height:30px;padding:0 13px;border-radius:9px;border:1px solid rgba(229,72,77,.45);background:rgba(229,72,77,.14);color:#ff8a8d;font:600 13px Inter,-apple-system,system-ui,sans-serif;cursor:pointer}
 .stop:hover{background:rgba(229,72,77,.24);color:#ffb0b2}
@@ -55,7 +56,9 @@ $('audio').onchange = e => window.pill.audio(e.target.checked);
 $('hide').onclick = () => window.pill.esconder();
 $('tab').onclick = () => window.pill.mostrar();
 window.pill.onState(st => {
-  $('audio').checked = !!st.audio;
+  // Con el audio del sistema yendo por Emitir DAW, la casilla no se puede marcar (se oiría dos veces)
+  $('audio').checked = !!st.audio; $('audio').disabled = !!st.lock;
+  $('audio').parentElement.title = st.lock ? 'El audio del sistema ya va con Emitir DAW' : 'Comparte también lo que suena en el ordenador. Al cambiarlo se vuelve a elegir qué compartir';
   $('warn').textContent = st.warn || ''; $('warn').hidden = !st.warn;
   document.body.classList.toggle('to-l', !!st.toLeft);
   report();

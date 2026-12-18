@@ -9,6 +9,7 @@ const { app, BrowserWindow, dialog, ipcMain, screen, shell, systemPreferences } 
 const { spawn } = require('child_process');
 const path = require('path');
 const fs = require('fs');
+const compartir = require('./compartir');
 
 // Código físico de la tecla (KeyboardEvent.code) → código de tecla de Mac y tecla virtual de Windows
 const MAC = {
@@ -65,13 +66,14 @@ function showPill(name, d){
   const pill = new BrowserWindow({
     // Debajo del aviso de pantalla compartida (compartir.js), que siempre está mientras dura el control
     width: w, height: h, x: Math.round(d.workArea.x + (d.workArea.width - w) / 2), y: d.workArea.y + 64,
+    ...compartir.flotante, // panel en Mac: encima de todo sin sacar a Cabina del Dock (ver compartir.js)
     frame: false, transparent: true, resizable: false, movable: false, minimizable: false, maximizable: false,
     acceptFirstMouse: true, // un solo clic en "Quitar control" aunque Cabina no esté delante
     fullscreenable: false, skipTaskbar: true, hasShadow: false, alwaysOnTop: true, show: false,
     webPreferences: { preload: path.join(__dirname, 'control-preload.js') },
   });
   pill.setAlwaysOnTop(true, 'screen-saver');
-  pill.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
+  pill.setVisibleOnAllWorkspaces(true, compartir.TODOS);
   pill.loadFile(path.join(__dirname, 'control.html'), { query: { nombre: name } });
   pill.once('ready-to-show', () => pill.showInactive());
   return pill;

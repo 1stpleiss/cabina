@@ -8,12 +8,22 @@ const { app, BrowserWindow, ipcMain, screen } = require('electron');
 const path = require('path');
 const fs = require('fs');
 
+// Encima de todo, también de las apps a pantalla completa (el DAW), y en todos los escritorios, sin sacar a Cabina
+// del Dock (18-12-2026). Hasta ahora se pedía con setVisibleOnAllWorkspaces(…, { visibleOnFullScreen }) y Electron,
+// para conseguirlo, convierte la app entera en una "app de fondo" (sin icono en el Dock, fuera de Cmd+Tab y sin su
+// menú) y no la devuelve nunca: al cambiar a otra app mientras se compartía, no había forma de volver a Cabina,
+// ni siquiera después de dejar de compartir. Ahora el aviso es una ventana de tipo panel (en Mac), que ya flota
+// sobre las apps a pantalla completa y sale en todos los escritorios, y skipTransformProcessType deja la app como
+// está. También lo usa el aviso del control remoto (control.js).
+const flotante = process.platform === 'darwin' ? { type: 'panel' } : {};
+const TODOS = { visibleOnFullScreen: true, skipTransformProcessType: true };
+
 const PAD = 14;                 // margen transparente para la sombra (compartir.html)
 const TAB_W = 46, TAB_H = 34;   // la pestañita
 const POS = () => path.join(app.getPath('userData'), 'aviso.json');
 
 let getWin = () => null;
-let pill = null, shown = false, mode = 'full', full = null, anim = null, busy = false, info = { audio: false, warn: '' };
+let pill = null, shown = false, mode = 'full', full = null, anim = null, busy = false, info = { audio: false, warn: '', lock: false };
 
 const loadPos = () => { try { const p = JSON.parse(fs.readFileSync(POS(), 'utf8')); return Number.isFinite(p.cx) && Number.isFinite(p.y) ? p : null; } catch { return null; } };
 const savePos = b => { try { fs.writeFileSync(POS(), JSON.stringify({ cx: Math.round(b.x + b.width / 2), y: b.y })); } catch {} };
@@ -44,13 +54,14 @@ function show(){
   shown = false; mode = 'full'; full = null;
   pill = new BrowserWindow({
     width: 560, height: 72, show: false,
+    ...flotante,
     frame: false, transparent: true, resizable: false, movable: true, minimizable: false, maximizable: false,
     fullscreenable: false, skipTaskbar: true, hasShadow: false, alwaysOnTop: true,
     acceptFirstMouse: true, // un clic basta aunque Cabina no esté delante
     webPreferences: { preload: path.join(__dirname, 'compartir-preload.js') },
   });
   pill.setAlwaysOnTop(true, 'screen-saver');
-  pill.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
+  pill.setVisibleOnAllWorkspaces(true, TODOS);
   pill.webContents.on('will-navigate', e => e.preventDefault());
   pill.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   pill.webContents.on('did-finish-load', sendState);
@@ -111,7 +122,7 @@ function setup(win){
   const toApp = (ch, ...a) => { const w = getWin(); if (w && !w.isDestroyed()) w.webContents.send(ch, ...a); };
   ipcMain.on('share:state', (e, on, st) => {
     if (!fromApp(e)) return;
-    info = { audio: !!(st && st.audio), warn: String((st && st.warn) || '').slice(0, 200) };
+    info = { audio: !!(st && st.audio), warn: String((st && st.warn) || '').slice(0, 200), lock: !!(st && st.lock) };
     on ? show() : hide();
   });
   ipcMain.on('share:parar', e => { if (fromPill(e)) toApp('share:stop'); });
@@ -130,4 +141,4 @@ function setup(win){
   if (w) { w.webContents.on('did-start-navigation', (ev, url, inPlace, isMain) => { if (isMain && !inPlace) hide(); }); w.on('closed', hide); }
 }
 
-module.exports = { setup };
+module.exports = { setup, flotante, TODOS };

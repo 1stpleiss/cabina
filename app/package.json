@@ -17,6 +17,7 @@
   "build": {
     "appId": "com.cabina.app",
     "productName": "Cabina",
+    "protocols": [{ "name": "Sala de Cabina", "schemes": ["cabina"] }],
     "files": [
       "main.js",
       "updater.js",

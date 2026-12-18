@@ -10,7 +10,7 @@
      publicada va por su nombre porque la Cabina servida por el plugin (Safari) la carga desde 127.0.0.1.
      Desde el 3-12-2026 solo se ejecutan los scripts de esta página, por su huella (sha256-…), y no cualquiera escrito
      en ella: las huellas las pone herramientas/firmar.mjs al firmar (con cada cambio de un script cambian). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob: https://1stpleiss.github.io 'sha256-Ys69zOH1B5OGCapmM7Fxwv0alf0YelWZRnObES9s06c=' 'sha256-/hWhdExeZIttbp1hdXvAhwxNJ66a2TT9ZseiXSylBh0=' 'sha256-3fvkE2FzCUxw1sz+xdweF/a6vFlgKW4d/qUTSdJsKb0=' 'sha256-98lzCGzyFNesEZ/GuJxkTv3uxDuwv0M38FbRi94EcmY='; worker-src 'self' blob: https://1stpleiss.github.io; connect-src 'self' https://1stpleiss.github.io https://0.peerjs.com wss://0.peerjs.com ws://127.0.0.1:47800 ws://127.0.0.1:47801 ws://127.0.0.1:47802 ws://127.0.0.1:47803 ws://127.0.0.1:47804 ws://127.0.0.1:47805 ws://127.0.0.1:47806 ws://127.0.0.1:47807 ws://127.0.0.1:47808 https://api.web3forms.com https://cabina-turn.portal-masters-tests.workers.dev blob: data:; img-src 'self' blob: data: https://1stpleiss.github.io; media-src 'self' blob: https://1stpleiss.github.io; font-src 'self' https://1stpleiss.github.io; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob: https://1stpleiss.github.io 'sha256-Ys69zOH1B5OGCapmM7Fxwv0alf0YelWZRnObES9s06c=' 'sha256-/hWhdExeZIttbp1hdXvAhwxNJ66a2TT9ZseiXSylBh0=' 'sha256-3fvkE2FzCUxw1sz+xdweF/a6vFlgKW4d/qUTSdJsKb0=' 'sha256-uKsuiFB/K8U+nS7Q8OIo+WVEeXz24ZIf3n4LWiB8p0s='; worker-src 'self' blob: https://1stpleiss.github.io; connect-src 'self' https://1stpleiss.github.io https://0.peerjs.com wss://0.peerjs.com ws://127.0.0.1:47800 ws://127.0.0.1:47801 ws://127.0.0.1:47802 ws://127.0.0.1:47803 ws://127.0.0.1:47804 ws://127.0.0.1:47805 ws://127.0.0.1:47806 ws://127.0.0.1:47807 ws://127.0.0.1:47808 https://api.web3forms.com https://cabina-turn.portal-masters-tests.workers.dev blob: data:; img-src 'self' blob: data: https://1stpleiss.github.io; media-src 'self' blob: https://1stpleiss.github.io; font-src 'self' https://1stpleiss.github.io; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <title>Cabina</title>
 <link rel="icon" type="image/png" href="icono.png">
 <link rel="apple-touch-icon" href="icono.png">
@@ -532,9 +532,11 @@ main.sharing #grid{flex:none;align-content:start}
   aside{padding:0 12px 12px}
 }
 /* Ventana de la app de escritorio (3-12-2026): lo único que la descarga */
-#dl .card{max-width:440px;text-align:center;padding-top:30px}
-#dl .dlicon{display:block;width:92px;height:92px;margin:0 auto 12px;filter:drop-shadow(0 14px 28px rgba(47,75,227,.42))}
-#dl .sub{max-width:340px;margin:6px auto 0}
+#dl .card,#toApp .card{max-width:440px;text-align:center;padding-top:30px}
+#dl .dlicon,#toApp .dlicon{display:block;width:92px;height:92px;margin:0 auto 12px;filter:drop-shadow(0 14px 28px rgba(47,75,227,.42))}
+#dl .sub,#toApp .sub{max-width:340px;margin:6px auto 0}
+#dl .dlhave{margin-top:12px;font-size:12.5px}
+#toApp .actions{flex-wrap:wrap}
 .dlpts{list-style:none;padding:12px 16px;margin:18px 0 0;display:grid;gap:8px;text-align:left;font-size:13px;background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:14px}
 .dlpts li{display:flex;align-items:center;gap:10px}
 .dlpts svg{width:15px;height:15px;flex:none;color:#7fe3b5}
@@ -673,6 +675,7 @@ body.sesOn #toast{bottom:16px}
 <section id="studio" hidden>
   <header>
     <div class="room"><svg class="logo dot " viewBox="0 0 72 36" role="img" aria-label="Cabina"><path d="M30 3.5H18a14.5 14.5 0 0 0 0 29h12M42 3.5h12a14.5 14.5 0 0 1 0 29H42" fill="none" stroke="url(#lgC)" stroke-width="3.4" stroke-linecap="round"/><rect x="21" y="10.5" width="30" height="15" rx="7.5" fill="url(#lgC)"/></svg><h2 id="roomName"></h2><span class="lock" id="roomLock" title="Sala con contraseña" hidden></span><span class="pill" id="status">Conectando…</span><span class="pill ip" id="ipPill" hidden></span></div>
+    <button class="btn sm fbBtn" type="button" id="appOpen3" title="Cabina para escritorio: más estable, con los plugins al día y control remoto" hidden><i data-i="dl"></i><span class="lbl">Instalar la app</span></button>
     <button class="btn sm fbBtn fbo" type="button" id="fbOpen2" title="Un fallo, una idea, algo que falte: lo lee quien hace Cabina" hidden><i data-i="fb"></i><span class="lbl">Comentarios</span></button>
     <button class="btn sm" id="copy" title="Copiar el enlace de la sala"><i data-i="link"></i>Invitar</button>
   </header>
@@ -777,6 +780,7 @@ body.sesOn #toast{bottom:16px}
     <div class="tips">
       <p><b>¿No se abre?</b> Mac: <i>Ajustes → Privacidad y seguridad → Abrir igualmente</i>. Windows: <i>Más información → Ejecutar de todas formas</i>.</p>
       <p>Luego, vuelve a escanear los plugins en el DAW.</p>
+      <p class="lnatip" hidden>Si Chrome pregunta si esta página puede acceder a <i>otras aplicaciones y servicios de este dispositivo</i>, pulsa <b>Permitir</b>: es para hablar con los plugins.</p>
     </div>
     <p class="sub" id="appOffer">O usa <button class="linkbtn" type="button" id="appOpen2">la app de escritorio</button>, que los instala y los mantiene al día sola.</p>
     <p class="sub appplug" hidden>Con la app, los plugins se mantienen al día solos. <button class="linkbtn" type="button" id="appPlugins1">Instalarlos ahora</button></p>
@@ -801,7 +805,43 @@ body.sesOn #toast{bottom:16px}
       <a class="btn" id="dlAppWin" href="https://github.com/1stpleiss/cabina/releases/download/app/Cabina-App-Windows.exe">Descargar para Windows</a>
     </div>
     <p class="dlnote">Gratis y sin cuenta · Mac (Intel y Apple Silicon) y Windows 10 y 11</p>
+    <p class="sub dlhave" id="dlHave" hidden>¿Ya la tienes? <button class="linkbtn" type="button" id="dlOpenApp">Abrir esta sala en la app</button></p>
     <div class="actions"><button class="btn" type="button" id="dlNo">Ahora no</button></div>
+  </div>
+</div>
+
+<!-- Enlace de una sala abierto en el navegador con la app instalada (18-12-2026): se pasa a la app (cabina://) -->
+<div id="toApp" class="modal" hidden>
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="toAppT">
+    <img class="dlicon" id="toAppIcon" alt="">
+    <h2 id="toAppT">Abriendo la sala en la app</h2>
+    <p class="sub" id="toAppSub">Si el navegador te pregunta, deja que abra Cabina. Si no se abre, sigue aquí: la sala funciona igual en el navegador.</p>
+    <div class="actions"><button class="btn primary" type="button" id="toAppGo">Abrir en la app</button><button class="btn" type="button" id="toAppWeb">Seguir en el navegador</button></div>
+    <p class="dlnote"><button class="linkbtn" type="button" id="toAppNever">No abrir más los enlaces de sala en la app</button></p>
+  </div>
+</div>
+
+<!-- En la app, el enlace de otra sala mientras estás en una: se pregunta antes de salir -->
+<div id="goRoom" class="modal" hidden>
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="goRoomT">
+    <h2 id="goRoomT">¿Cambiar de sala?</h2>
+    <p class="sub" id="goRoomTxt"></p>
+    <div class="actions"><button class="btn" type="button" id="goRoomNo">Quedarme aquí</button><button class="btn primary" type="button" id="goRoomYes">Salir e ir</button></div>
+  </div>
+</div>
+
+<!-- Chrome bloquea que la página hable con los plugins (permiso «Aplicaciones en el dispositivo», 18-12-2026) -->
+<div id="lna" class="modal" hidden>
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="lnaT">
+    <h2 id="lnaT">Deja a Cabina hablar con los plugins</h2>
+    <p class="sub">Los plugins funcionan en tu ordenador y esta página habla con ellos ahí mismo: no sale nada a internet. Chrome lo tiene bloqueado para esta página.</p>
+    <div class="tips">
+      <p>1. Pulsa el icono que hay a la izquierda de la dirección, arriba.</p>
+      <p>2. Activa <b>Aplicaciones en el dispositivo</b>. Si no sale, entra en <i>Configuración del sitio</i> y ponlo en <i>Permitir</i>.</p>
+      <p>3. Vuelve a esta pestaña: se conecta sola.</p>
+    </div>
+    <p class="sub">En Edge es igual. Si cerraste varias veces el aviso de Chrome, puede que lo haya bloqueado él solo: se arregla igual.</p>
+    <div class="actions"><button class="btn" type="button" id="lnaNo">Cerrar</button></div>
   </div>
 </div>
 
@@ -908,6 +948,7 @@ const ICONS = {
   vol: '<path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/>',
   volOff: '<path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/>',
   check: '<path d="M20 6 9 17l-5-5"/>',
+  dl: '<path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/>',
   // Propios, con el mismo trazo: comentarios (bocadillo con un corazón), pantalla completa, salir de ella y control remoto
   fb: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 13.4 9.1 10.5a1.8 1.8 0 1 1 2.5-2.6l.4.4.4-.4a1.8 1.8 0 1 1 2.5 2.6z" fill="currentColor" stroke-width="1.4"/>',
   full: '<path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="M9 21H3v-6"/><path d="m3 21 7-7"/>',
@@ -988,18 +1029,20 @@ if (!window.CABINA_APP && !MOBILE) {
   $('#getApp').hidden = invited;
   if (!invited) $('#gaIcon').src = ICONO;
   $('.gaLink').hidden = !invited;
+  $('#appOpen3').hidden = false; // en la sala, a la vista desde el principio (18-12-2026), no en un menú
 }
 function plugModal(show){ $('#plug').hidden = !show; }
 function dlModal(show){
   $('#dl').hidden = !show;
-  if (show) { plugModal(false); $('#dlIcon').src = ICONO; $('#dlGo .primary').focus(); }
+  // Con el enlace de una sala, antes de entrar: si ya tienes la app, abrir ahí esta sala (ver appLink)
+  if (show) { plugModal(false); $('#dlIcon').src = ICONO; $('#dlHave').hidden = !appLink(); $('#dlGo .primary').focus(); }
 }
 try { localStorage.removeItem('cabina-plugin-visto'); } catch {} // lo usaba la ventana que se abría sola
 ['#plugOpen1', '#plugOpen2', '#plugOpen3'].forEach(id => $(id).onclick = () => { closePops(); plugModal(true); });
 ['#plugHave', '#plugSkip'].forEach(id => $(id).onclick = () => plugModal(false));
 ['#dlMac', '#dlWin'].forEach(id => $(id).addEventListener('click', () => setTimeout(() => plugModal(false), 300)));
 $('#plug').onclick = e => { if (e.target === e.currentTarget) plugModal(false); };
-['#gaOpen', '#appOpen1', '#appOpen2'].forEach(id => $(id).onclick = () => dlModal(true));
+['#gaOpen', '#appOpen1', '#appOpen2', '#appOpen3'].forEach(id => $(id).onclick = () => dlModal(true));
 $('#dlNo').onclick = () => dlModal(false);
 ['#dlAppMac', '#dlAppWin'].forEach(id => $(id).addEventListener('click', () => setTimeout(() => { dlModal(false); toast('Descargando la app. Ábrela cuando termine.', true); }, 300)));
 $('#dl').onclick = e => { if (e.target === e.currentTarget) dlModal(false); };
@@ -1007,11 +1050,20 @@ $('#dl').onclick = e => { if (e.target === e.currentTarget) dlModal(false); };
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
   if (!$('#dl').hidden) dlModal(false); else if (!$('#plug').hidden) plugModal(false); else if (!$('#fb').hidden) fbShow(false);
+  else if (!$('#toApp').hidden) $('#toAppWeb').click(); else if (!$('#goRoom').hidden) $('#goRoom').hidden = true; else if (!$('#lna').hidden) $('#lna').hidden = true;
 });
 
 /* ---------- dispositivos ---------- */
 const LOOPBACK = /blackhole|vb-?audio|cable output|loopback|soundflower|voicemeeter/i;
 const PLUGIN_OPT = ['Cabina Send (plugin)', 'plugin'];
+// "Audio del sistema" como entrada del DAW (18-12-2026): lo que suena en el ordenador, sin compartir la pantalla.
+// Antes solo estaba en el aviso de pantalla compartida. Dónde: la app de Mac (con su ayudante, macOS 14.2 o
+// posterior), la app de Windows y Chrome o Edge de escritorio (piden elegir una pantalla, o una pestaña, y marcar
+// su audio; la imagen se descarta al momento). Safari, Firefox y los móviles no lo dan.
+const SYS_OPT = ['Audio del sistema', 'sistema'];
+const sysAudioOk = () => window.CABINA_APP ? window.CABINA_APP.platform === 'win32' || macTap()
+  : !MOBILE && !WEBKIT && /Chrome|Edg/.test(navigator.userAgent) && !!(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia);
+const dawExtras = () => [PLUGIN_OPT, ...(sysAudioOk() ? [SYS_OPT] : [])];
 function fill(sel, list, noneLabel, pick, extra, saved){
   const prev = sel.value; sel.innerHTML = '';
   if (noneLabel) sel.add(new Option(noneLabel, ''));
@@ -1031,8 +1083,8 @@ async function fillDevices(){
   fill($('#mic'), ins, null, d => !LOOPBACK.test(d.label), null, prefs.mic);
   fill($('#cam2'), cams, 'Sin cámara', () => true, null, prefs.cam);
   fill($('#mic2'), ins, null, d => !LOOPBACK.test(d.label), null, prefs.mic);
-  fill($('#dawIn'), ins, 'Ninguno, solo escucho', d => LOOPBACK.test(d.label), [PLUGIN_OPT], prefs.dawIn);
-  fill($('#dawIn2'), ins, 'Elige…', d => LOOPBACK.test(d.label), [PLUGIN_OPT], prefs.dawIn);
+  fill($('#dawIn'), ins, 'Ninguno, solo escucho', d => LOOPBACK.test(d.label), dawExtras(), prefs.dawIn);
+  fill($('#dawIn2'), ins, 'Elige…', d => LOOPBACK.test(d.label), dawExtras(), prefs.dawIn);
   if ('setSinkId' in HTMLMediaElement.prototype && outs.length) fill($('#out'), outs, null, () => true, null, prefs.out);
   else { $('#out').innerHTML = '<option value="">Salida del sistema</option>'; $('#out').disabled = true; }
 }
@@ -1090,7 +1142,11 @@ async function pvOpen(k){
   const n = ++PV.n[k]; pvDrop(k);
   const id = $(pvSel[k]).value, live = () => n === PV.n[k];
   if (k === 'cam') { $('#pvVideo').srcObject = null; $('#pv').classList.toggle('none', !id); $('#pv').classList.toggle('mirror', prefs.mirror !== false); if (!id) return; }
-  if (k === 'daw') { $('#pvDaw').hidden = !id; $('#pvDawNote').textContent = ''; if (!id) return; if (id === 'plugin') return pvPlugin(live); }
+  if (k === 'daw') {
+    $('#pvDaw').hidden = !id; $('#pvDawNote').textContent = ''; if (!id) return; if (id === 'plugin') return pvPlugin(live);
+    // El audio del sistema no se abre aquí: en el navegador pide elegir pantalla, y eso se hace al emitir
+    if (id === 'sistema') { $('#pvDaw').hidden = true; $('#pvDawNote').textContent = window.CABINA_APP ? 'Se activa al pulsar Emitir DAW' : 'Al emitir, elige la pantalla y marca compartir su audio'; return; }
+  }
   let s;
   try {
     s = await navigator.mediaDevices.getUserMedia(k === 'cam'
@@ -1115,9 +1171,16 @@ async function pvOpen(k){
 async function pvPlugin(live){
   const note = $('#pvDawNote'), bar = $('#pvDaw i');
   if (NEED_LOCAL && !(await localAllowed())) { $('#pvDaw').hidden = true; note.textContent = 'Se conecta al entrar'; return; }
+  await lnaListo;
   while (live()) {
+    // Sin el permiso de Chrome para hablar con el plugin (ver lna): se explica y se pide con un clic
+    if (lnaEstado() !== 'granted') {
+      $('#pvDaw').hidden = true; lnaNota(note);
+      if (!(await lnaEspera(live, () => lnaNota(note)))) return;
+      $('#pvDaw').hidden = false; note.textContent = '';
+    }
     let ws;
-    try { ws = await openWs(SEND_PORT, 1500); } catch { if (!live()) return; note.textContent = 'Abre Cabina Send en el máster'; await sleep(2000); continue; }
+    try { ws = await openWs(SEND_PORT, 1500); } catch { if (!live()) return; if (lnaEstado() !== 'granted') continue; note.textContent = 'Abre Cabina Send en el máster'; await sleep(2000); continue; }
     if (!live()) { ws.close(); return; }
     note.textContent = 'Cabina Send conectado';
     const x = { ws, bar };
@@ -1693,6 +1756,17 @@ async function startDaw(){
     if (await safariPlugin()) return;
     try { S.daw = await pluginStream(); } catch (e) { setDawWaiting(false); toast(e.message); return; }
     if (!S.daw) return; // cancelado mientras esperaba al plugin
+  } else if (id === 'sistema') {
+    const gen = S.dawTry;
+    setDawWaiting(true, 'sistema');
+    let s = null;
+    try { s = await sysAudioStream(); }
+    catch (e) { if (S.dawTry === gen) { setDawWaiting(false); toast(e.message, false, 9000); } return; }
+    // Cancelado (o cambiado) mientras se elegía: se suelta lo abierto
+    if (S.dawTry !== gen) { if (s) { const t = s.getAudioTracks()[0]; s.getTracks().forEach(x => x.stop()); stopSysAudio('daw', t); } return; }
+    setDawWaiting(false);
+    if (!s) return; // cancelado al elegir
+    S.daw = s;
   } else {
     try {
       S.daw = await navigator.mediaDevices.getUserMedia({ audio: {
@@ -1706,31 +1780,49 @@ async function startDaw(){
   try { tr.contentHint = 'music'; } catch {}
   if (id !== 'plugin') {
     const st = tr.getSettings ? tr.getSettings() : {};
-    $('#dawInfo').textContent = `${st.channelCount || '?'} ch · ${st.sampleRate ? st.sampleRate/1000 + ' kHz' : '?'}`;
-    if (st.channelCount === 1) toast('La entrada del DAW llega en mono.');
+    const conCabina = id === 'sistema' && !ownAudioExcluded(tr);
+    $('#dawInfo').textContent = (id === 'sistema' ? 'Audio del sistema · ' : '') + `${st.channelCount || '?'} ch · ${st.sampleRate ? st.sampleRate/1000 + ' kHz' : '?'}` + (conCabina ? ' · con lo que suena en Cabina' : '');
+    if (conCabina) toast('Lo que suena en Cabina también se envía: silencia a los demás mientras, o se oirán a sí mismos.', false, 9000);
+    else if (st.channelCount === 1) toast('La entrada del DAW llega en mono.');
   }
+  S.dawSrc = id;
   S.dawMeter = makeMeter(S.daw, $('#dawMeter'));
   peers.forEach((p, pid) => { if (p.dc && p.dc.open) callDaw(pid); });
   dawState('live');
+  if (id === 'sistema') shareHud(); // la casilla del aviso de pantalla compartida deja de valer mientras
 }
 function stopDaw(){
   S.dawTry = (S.dawTry || 0) + 1; // cancela la espera del plugin, si la había
   if (S.dawWaiting) setDawWaiting(false);
   if (!S.daw) return;
+  const sys = S.dawSrc === 'sistema'; S.dawSrc = null;
   peers.forEach(p => { closeOuts(p); send(p.dc, { type: 'daw-stop', gen: S.dawGen }); });
   stopCap();
   S.daw.getTracks().forEach(t => t.stop()); S.daw = null;
+  stopSysAudio('daw');
   if (S.pluginSrc) { const x = S.pluginSrc; S.pluginSrc = null; try { x.ws.close(); } catch {} x.node.port.onmessage = null; x.node.disconnect(); x.g.disconnect(); }
   S.dawMeter && S.dawMeter.dispose(); S.dawMeter = null;
   $('#dawInfo').textContent = '';
   dawState('idle');
+  if (sys) shareHud();
+}
+// Otra calidad con la misma entrada (18-12-2026): se rehace el envío sin volver a abrir la entrada. Antes se empezaba
+// de cero, y con el audio del sistema en el navegador eso era volver a elegir pantalla.
+async function requality(){
+  if (!S.daw) return;
+  peers.forEach(p => { closeOuts(p); send(p.dc, { type: 'daw-stop', gen: S.dawGen }); });
+  stopCap();
+  S.dawGen++; S.lagWarned = false;
+  if (S.quality !== 'opus') { try { await startCap(); } catch (e) { toast('No se pudo preparar el modo sin pérdidas: ' + e.message); } }
+  if (!S.daw) { stopCap(); return; }
+  peers.forEach((p, pid) => { if (p.dc && p.dc.open) callDaw(pid); });
 }
 // Botón del DAW: Emitir DAW · Esperando… (a Cabina Send; pulsar cancela) · Parar DAW (con medidor)
-function dawState(st){
+function dawState(st, what){
   const b = $('#dawBtn');
   b.classList.toggle('primary', st === 'idle'); b.classList.toggle('off', st === 'wait'); b.classList.toggle('on', st === 'live');
   b.querySelector('.lbl').textContent = st === 'idle' ? 'Emitir DAW' : st === 'wait' ? 'Esperando…' : 'Parar DAW';
-  b.title = st === 'wait' ? 'Esperando a Cabina Send. Pulsa para cancelar' : '';
+  b.title = st !== 'wait' ? '' : what === 'sistema' ? 'Abriendo el audio del sistema. Pulsa para cancelar' : 'Esperando a Cabina Send. Pulsa para cancelar';
 }
 $('#dawBtn').onclick = () => { if (S.daw || S.dawWaiting) { stopDaw(); return; } startDaw(); };
 
@@ -2052,6 +2144,56 @@ async function safariPlugin(){
 }
 $('#safariNo').onclick = () => { $('#safari').hidden = true; };
 
+/* ---------- Chrome y los plugins: permiso «Aplicaciones en el dispositivo» ---------- */
+// Chrome y Edge (los WebSocket, desde la versión 147) piden permiso antes de que una web hable con programas del propio
+// ordenador, como los plugins en 127.0.0.1: «Acceder a otras aplicaciones y servicios de este dispositivo» (en los
+// ajustes del sitio, «Aplicaciones en el dispositivo»). Probado en Chrome 159 (18-12-2026): el aviso sale al intentar
+// conectar, aunque el plugin no esté abierto; mientras está a la vista, la conexión espera; si se bloquea (o Chrome lo
+// bloquea solo tras cerrar el aviso varias veces), la conexión falla al instante, igual que si el plugin no estuviera
+// abierto. Por eso, a quien lo bloqueó, Cabina solo le decía «Abre Cabina Send» y no conectaba nunca (Chrome en
+// Windows). Ahora, sin el permiso no se intenta conectar a ciegas cada 2 s (eso hacía salir el aviso una y otra vez):
+// se pide tras un clic, diciendo para qué es y qué pulsar; si está bloqueado, se explica cómo quitarlo (#lna) y se
+// conecta solo en cuanto se permite. No se pregunta por 'local-network-access' (el nombre de antes): en algunas
+// versiones cierra la página. En la app (el permiso lo da ella), en la copia que sirve el plugin y en Safari no aplica.
+let lna = null, lnaOk = false, lnaWs = null;
+const lnaListo = (async () => {
+  if (window.CABINA_APP || ON_PLUGIN || NEED_LOCAL || !navigator.permissions || !navigator.permissions.query) return;
+  try { lna = await navigator.permissions.query({ name: 'loopback-network' }); } catch { return; }
+  lna.addEventListener('change', () => { lnaOk = false; if (lna.state === 'granted') $('#lna').hidden = true; });
+  $('#plug .lnatip').hidden = false;
+})();
+// granted, prompt (sin preguntar todavía) o denied. Si una conexión se abre con el permiso sin pedir, es que este
+// navegador no lo pide para los WebSocket (Chrome 145 y 146): cuenta como dado.
+const lnaEstado = () => !lna || (lnaOk && lna.state === 'prompt') ? 'granted' : lna.state;
+// Saca el aviso de Chrome (siempre tras un clic de quien usa Cabina): una conexión con Cabina Send que se queda
+// esperando la respuesta. Si el plugin no está abierto falla al momento, pero el aviso sale igual.
+function lnaPedir(){
+  if (lnaEstado() !== 'prompt' || (lnaWs && lnaWs.readyState === 0)) return;
+  try { const ws = lnaWs = new WebSocket('ws://127.0.0.1:' + SEND_PORT); ws.onopen = () => { lnaOk = true; ws.close(); }; ws.onerror = () => {}; } catch {}
+}
+// Espera mientras falte el permiso y siga haciendo falta (live); cada vez que cambia, llama a cambio
+async function lnaEspera(live, cambio){
+  let st = lnaEstado();
+  while (live() && st !== 'granted') { await sleep(500); const n = lnaEstado(); if (n !== st && n !== 'granted' && cambio && live()) cambio(); st = n; }
+  return live();
+}
+const LNA_PIDE = 'Chrome te pide permiso para hablar con el plugin: pulsa «Permitir» en su aviso, arriba junto a la dirección.';
+const LNA_NO = 'Chrome no deja a esta página hablar con los plugins.';
+// Pantalla de entrada: no se pide solo, sino con un botón que dice para qué es (o cómo quitar el bloqueo)
+function lnaNota(note){
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'linkbtn';
+  if (lnaEstado() === 'denied') { b.textContent = 'Cómo arreglarlo'; b.onclick = () => { $('#lna').hidden = false; }; note.replaceChildren(LNA_NO + ' ', b); return; }
+  b.textContent = 'Conectar con el plugin';
+  b.onclick = () => { lnaPedir(); b.textContent = 'Pedirlo otra vez'; note.replaceChildren(LNA_PIDE + ' ', b); };
+  note.replaceChildren('Para oírlo aquí, Chrome tiene que dejar a Cabina hablar con el plugin (en tu ordenador; no sale a internet). ', b);
+}
+// En la sala (tras pulsar Emitir DAW o Buscar): se pide y se dice qué pulsar; si está bloqueado, cómo quitarlo
+function lnaSala(info){
+  if (lnaEstado() === 'denied') { info.textContent = LNA_NO; $('#lna').hidden = false; return; }
+  lnaPedir(); info.textContent = LNA_PIDE; toast(LNA_PIDE, false, 9000);
+}
+$('#lnaNo').onclick = () => { $('#lna').hidden = true; };
+
 function openWs(port, timeout){
   return new Promise((res, rej) => {
     let ws; try { ws = new WebSocket('ws://127.0.0.1:' + port); } catch (e) { rej(e); return; }
@@ -2067,20 +2209,31 @@ function silentSink(node){ const g = S.ctx.createGain(); g.gain.value = 0; node.
 // se cierra mientras se emite (al cerrar y abrir el proyecto, por ejemplo) se sigue solo en cuanto vuelve.
 // La pista que reciben los demás es siempre la misma, así que la llamada no se corta.
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-function setDawWaiting(on){
+function setDawWaiting(on, what){
   S.dawWaiting = on;
-  if (on) dawState('wait');
+  if (on) dawState('wait', what);
   else if (!S.daw) { dawState('idle'); $('#dawInfo').textContent = ''; }
+  if (what === 'sistema' || !on) shareHud(); // la casilla del aviso de pantalla compartida depende de esto
 }
 async function pluginStream(){
   await ensureWorklet();
   const gen = S.dawTry = (S.dawTry || 0) + 1;
   setDawWaiting(true);
+  await lnaListo;
   let ws = null;
   while (!ws) {
+    // Sin el permiso de Chrome (ver lna): se pide (esto viene de pulsar Emitir DAW) y se espera la respuesta
+    if (lnaEstado() !== 'granted') {
+      const info = $('#dawInfo'), live = () => S.dawTry === gen;
+      lnaSala(info);
+      if (!(await lnaEspera(live, () => lnaSala(info)))) return null;
+      info.textContent = 'Esperando a Cabina Send en el máster…';
+      continue;
+    }
     try { ws = await openWs(SEND_PORT, 2500); }
     catch {
       if (S.dawTry !== gen) return null;
+      if (lnaEstado() !== 'granted') continue;
       $('#dawInfo').textContent = 'Esperando a Cabina Send en el máster…';
       await sleep(2000);
       if (S.dawTry !== gen) return null;
@@ -2121,6 +2274,7 @@ async function reconnectPlugin(src){
   while (S.pluginSrc === src) {
     await sleep(2000);
     if (S.pluginSrc !== src) return;
+    if (lnaEstado() !== 'granted') { const info = $('#dawInfo'); lnaSala(info); await lnaEspera(() => S.pluginSrc === src, () => lnaSala(info)); continue; }
     try {
       const ws = await openWs(SEND_PORT, 2500);
       if (S.pluginSrc !== src) { ws.close(); return; }
@@ -2132,6 +2286,14 @@ async function reconnectPlugin(src){
 const returns = new Map(); // puerto -> { ws, sr, name, peer, node }
 async function scanReturns(){
   await ensureWorklet();
+  await lnaListo;
+  // Sin el permiso de Chrome (ver lna): se pide (esto viene de pulsar Buscar) y se espera hasta 2 minutos
+  if (lnaEstado() !== 'granted') {
+    const info = $('#retInfo'), t0 = Date.now();
+    lnaSala(info);
+    if (lnaEstado() === 'prompt') { info.textContent = 'Pulsa «Permitir» en el aviso de Chrome'; await lnaEspera(() => lnaEstado() === 'prompt' && Date.now() - t0 < 120000); }
+    if (lnaEstado() !== 'granted') { info.textContent = 'Chrome no deja hablar con los plugins'; if (lnaEstado() === 'denied') $('#lna').hidden = false; return; }
+  }
   $('#retInfo').textContent = 'Buscando…';
   await Promise.all(RETURN_PORTS.filter(port => !returns.has(port)).map(async port => {
     let ws; try { ws = await openWs(port, 1500); } catch { return; }
@@ -2184,7 +2346,7 @@ function detachReturn(r){
 }
 $('#scanRet').onclick = async () => { if (await safariPlugin()) return; scanReturns().catch(e => toast('No se pudo buscar: ' + e.message)); };
 $('#dawIn2').onchange = e => { prefs.dawIn = e.target.value; savePrefs(); if (S.daw || S.dawWaiting) startDaw(); };
-$('#quality').onchange = e => { S.quality = e.target.value; prefs.quality = S.quality; savePrefs(); qInfo(); if (S.daw) startDaw(); };
+$('#quality').onchange = e => { S.quality = e.target.value; prefs.quality = S.quality; savePrefs(); qInfo(); requality(); };
 
 /* ---------- medidores L/R ---------- */
 function makeMeter(stream, box){
@@ -3227,30 +3389,86 @@ if (navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia) $('#screen
 // (macOS 14.2 o posterior, con un ayudante propio: app/audio.js). Si el sistema no lo da, se comparte solo la imagen
 // y se avisa. Lo que suena en la propia Cabina (las voces, el DAW que llega) se deja fuera con restrictOwnAudio en el
 // navegador que lo permite y con el ayudante en la app de Mac; si no (app de Windows), se avisa: los demás se oirían.
-const ownAudioExcluded = () => { const md = navigator.mediaDevices; return !!S.sysAudio || (!window.CABINA_APP && !!(md.getSupportedConstraints && md.getSupportedConstraints().restrictOwnAudio)); };
+// ¿Se deja fuera lo que suena en la propia Cabina? Con el ayudante de la app de Mac, sí; en el navegador, si aplica
+// restrictOwnAudio (lo dice la pista o, si no, lo que admite el navegador); en la app de Windows no se ha comprobado.
+const ownAudioExcluded = tr => {
+  if (tr && S.sysAudio && S.sysAudio.track === tr) return true;
+  if (window.CABINA_APP) return false;
+  const st = tr && tr.getSettings ? tr.getSettings() : {};
+  if (typeof st.restrictOwnAudio === 'boolean') return st.restrictOwnAudio;
+  const md = navigator.mediaDevices; return !!(md.getSupportedConstraints && md.getSupportedConstraints().restrictOwnAudio);
+};
 const macTap = () => !!(window.CABINA_APP && window.CABINA_APP.systemAudio && window.CABINA_APP.systemAudio.supported);
 // App de Mac: el audio del ayudante llega en bloques (float32 estéreo intercalado) y se convierte en una pista con el
-// mismo procesador que el audio del plugin ("cabina-in")
-async function startSysAudio(){
+// mismo procesador que el audio del plugin ("cabina-in"). Hay un solo ayudante: lo usa la pantalla compartida o el
+// DAW (owner), nunca los dos a la vez (se oiría dos veces).
+async function startSysAudio(owner){
+  stopSysAudio();
   await ensureWorklet();
   const node = new AudioWorkletNode(S.ctx, 'cabina-in', { numberOfInputs: 0, numberOfOutputs: 1, outputChannelCount: [2] });
   const dest = S.ctx.createMediaStreamDestination(); dest.channelCount = 2;
   node.connect(dest);
   const g = silentSink(node);
+  const me = S.sysAudio = { node, g, owner, track: dest.stream.getAudioTracks()[0] };
   const r = await window.CABINA_APP.systemAudio.start(buf => { const f = new Float32Array(buf); node.port.postMessage(f, [f.buffer]); }).catch(() => null);
-  if (!r || !r.ok) { node.disconnect(); g.disconnect(); window.CABINA_APP.systemAudio.stop(); return null; }
+  if (S.sysAudio !== me) { node.disconnect(); g.disconnect(); return null; } // otro lo ha cambiado mientras arrancaba
+  if (!r || !r.ok) { S.sysAudio = null; node.disconnect(); g.disconnect(); window.CABINA_APP.systemAudio.stop(); return null; }
   node.port.postMessage({ sr: r.sr, buf: 0.08 });
-  S.sysAudio = { node, g };
-  return dest.stream.getAudioTracks()[0];
+  return me.track;
 }
-function stopSysAudio(){
-  if (!S.sysAudio) return;
-  const x = S.sysAudio; S.sysAudio = null;
+// Para el ayudante si es de quien lo pide (owner) y, si se dice, si sigue siendo esa pista
+function stopSysAudio(owner, track){
+  const x = S.sysAudio;
+  if (!x || (owner && x.owner !== owner) || (track && x.track !== track)) return;
+  S.sysAudio = null;
   window.CABINA_APP.systemAudio.stop();
-  x.node.port.onmessage = null; x.node.disconnect(); x.g.disconnect();
+  x.track.stop(); x.node.port.onmessage = null; x.node.disconnect(); x.g.disconnect();
+}
+// ¿Va el audio del sistema por Emitir DAW (o se está abriendo para eso)?
+const dawSys = () => S.dawSrc === 'sistema' && !!S.daw || (S.dawWaiting && $('#dawIn2').value === 'sistema');
+// El audio del sistema como entrada del DAW. App de Mac: el ayudante, sin preguntar nada. Navegador y app de Windows:
+// getDisplayMedia, que siempre pide también imagen; se descarta al momento (nunca sale de la página). En la app de
+// Windows nueva no hay selector: la app da el audio del sistema y, como imagen, la de la propia página
+// (CABINA_APP.systemAudio.loopback); en las anteriores sale su ventana de elegir y hay que elegir una pantalla entera.
+// Devuelve null si se cancela al elegir.
+async function sysAudioStream(){
+  const A = window.CABINA_APP;
+  if (macTap()) {
+    releaseScreenAudio(); // hay un solo ayudante
+    const t = await startSysAudio('daw');
+    if (!t) throw new Error('No se pudo abrir el audio del sistema. Mira en Ajustes del Sistema → Privacidad y seguridad que Cabina pueda grabar el audio del ordenador.');
+    return new MediaStream([t]);
+  }
+  const audio = { echoCancellation: false, noiseSuppression: false, autoGainControl: false, suppressLocalAudioPlayback: false, restrictOwnAudio: true, channelCount: { ideal: 2 }, sampleRate: { ideal: 48000 } };
+  let s;
+  try {
+    if (A && A.systemAudio && A.systemAudio.loopback) await A.systemAudio.loopback();
+    // En el navegador, que el selector abra en "Pantalla completa" (el audio del sistema va con una pantalla entera)
+    s = await navigator.mediaDevices.getDisplayMedia(A ? { video: true, audio }
+      : { video: { displaySurface: 'monitor' }, audio, systemAudio: 'include', selfBrowserSurface: 'exclude', surfaceSwitching: 'exclude', monitorTypeSurfaces: 'include' });
+  } catch (e) {
+    if (e.name === 'NotAllowedError' || e.name === 'AbortError') return null;
+    throw new Error('No se pudo abrir el audio del sistema: ' + e.message);
+  }
+  s.getVideoTracks().forEach(t => { t.stop(); s.removeTrack(t); }); // la imagen no se usa ni se envía
+  const tr = s.getAudioTracks()[0];
+  if (!tr) throw new Error(A ? 'No llega audio del sistema: elige una pantalla entera, no una ventana.'
+    : 'No llega audio: al elegir, ve a «Pantalla completa» y marca «Compartir también el audio del sistema» (o el audio de una pestaña).');
+  // "Dejar de compartir" del propio navegador, o si el sistema corta la captura
+  tr.onended = () => { if (S.daw && S.daw.getAudioTracks()[0] === tr) { stopDaw(); toast('Se ha dejado de emitir el audio del sistema.'); } };
+  releaseScreenAudio(); // ya hay audio para el DAW: la pantalla compartida deja el suyo (si se cancela, lo conserva)
+  return s;
+}
+// Si la pantalla compartida llevaba el audio del sistema y pasa a ir por Emitir DAW, se le quita (si no, se oiría dos veces)
+function releaseScreenAudio(){
+  if (!S.screen || !S.screen.getAudioTracks().length) return;
+  S.screen.getAudioTracks().forEach(t => { t.stop(); S.screen.removeTrack(t); });
+  stopSysAudio('screen');
+  shareHud();
+  toast('El audio del sistema deja la pantalla compartida y va con Emitir DAW.', true, 6000);
 }
 async function startScreen(){
-  const wantAudio = !!prefs.screenAudio, tap = wantAudio && macTap();
+  const wantAudio = !!prefs.screenAudio && !dawSys(), tap = wantAudio && macTap();
   let s;
   try {
     s = await navigator.mediaDevices.getDisplayMedia({
@@ -3264,7 +3482,7 @@ async function startScreen(){
   const tr = s.getVideoTracks()[0];
   try { tr.contentHint = 'detail'; } catch {}
   tr.onended = stopScreen; // "Dejar de compartir" del propio navegador
-  if (tap) { const t = await startSysAudio(); if (t) s.addTrack(t); }
+  if (tap) { const t = await startSysAudio('screen'); if (t) s.addTrack(t); }
   const au = s.getAudioTracks()[0];
   if (au) { try { au.contentHint = 'music'; } catch {} }
   if (wantAudio && !au) toast('Aquí no se puede compartir el audio del ordenador: se comparte solo la imagen.', false, 7000);
@@ -3318,20 +3536,26 @@ addEventListener('resize', placeHud);
 // Cabina: la de la página no se muestra para no tener dos
 const floatHud = !!(window.CABINA_APP && window.CABINA_APP.hud);
 function shareHud(){
-  const on = !!S.screen, au = on && S.screen.getAudioTracks().length > 0;
+  const on = !!S.screen, at = on && S.screen.getAudioTracks()[0], au = !!at;
+  // Con el audio del sistema yendo por Emitir DAW, la casilla no vale (se oiría dos veces): apagada y explicada
+  const lock = dawSys();
   if (on && hud.hidden) setHudAway(false); // cada vez que se empieza a compartir, se ve
   hud.hidden = !on || floatHud; hudTab.hidden = hud.hidden;
-  $('#shareAudio').checked = on ? au : !!prefs.screenAudio;
+  $('#shareAudio').checked = on ? au : !!prefs.screenAudio && !lock;
+  $('#shareAudio').disabled = lock;
+  $('#shareAudio').parentElement.title = lock ? 'El audio del sistema ya va con Emitir DAW' : 'Comparte también lo que suena en el ordenador. Al cambiarlo se vuelve a elegir qué compartir';
   let w = $('#shareHud .warn');
-  if (au && !ownAudioExcluded()) {
+  if (au && !ownAudioExcluded(at)) {
     if (!w) { w = document.createElement('span'); w.className = 'warn'; $('#shareStop').before(w); }
     w.textContent = 'Lo que suena en Cabina también se envía: silencia a los demás mientras.';
   } else if (w) w.remove();
   placeHud();
-  if (window.CABINA_APP && window.CABINA_APP.sharing) window.CABINA_APP.sharing(on, { audio: au, warn: w ? w.textContent : '' });
+  if (window.CABINA_APP && window.CABINA_APP.sharing) window.CABINA_APP.sharing(on, { audio: au, warn: w ? w.textContent : '', lock });
 }
 $('#shareStop').onclick = () => stopScreen();
 function setShareAudio(on){
+  // Apps anteriores no apagan la casilla de su aviso flotante: aquí se dice por qué no cambia
+  if (on && dawSys()) { toast('El audio del sistema ya va con Emitir DAW.'); shareHud(); return; }
   prefs.screenAudio = on; savePrefs();
   if (S.screen) { stopScreen(); startScreen(); } // el navegador no deja añadir audio a una captura ya empezada
 }
@@ -3342,7 +3566,7 @@ if (window.CABINA_APP && window.CABINA_APP.onShareStop) window.CABINA_APP.onShar
 function stopScreen(){
   if (!S.screen) return;
   S.screen.getTracks().forEach(t => t.stop()); S.screen = null;
-  stopSysAudio();
+  stopSysAudio('screen');
   endCtl(true);
   peers.forEach(sendCap);
   peers.forEach(p => { send(p.dc, { type: 'screen-stop', gen: S.screenGen }); try { p.screenOut && p.screenOut.close(); } catch {} p.screenOut = null; });
@@ -3584,14 +3808,15 @@ async function goHome(query){
   if (ON_PLUGIN) to = await fetch('/', { cache: 'no-store' }).then(r => r.ok ? '/' : PUBLIC_URL, () => PUBLIC_URL);
   location.href = to + (query || '');
 }
-$('#leave').onclick = async () => {
+async function leaveRoom(to){
   if (S.leaving) return;
   S.leaving = true; $('#leave').disabled = true;
   peers.forEach(p => send(p.dc, { type: 'bye' }));
   await sleep(150);
   try { S.peer && S.peer.destroy(); } catch {}
-  goHome();
-};
+  if (to) location.href = to; else goHome();
+}
+$('#leave').onclick = () => leaveRoom();
 window.addEventListener('beforeunload', () => { try { S.peer && S.peer.destroy(); } catch {} });
 
 /* ---------- menús de la barra ---------- */
@@ -3856,6 +4081,63 @@ $('#fileIn').onchange = e => { sendFiles([...e.target.files]); e.target.value = 
   area.addEventListener('dragleave', e => { if (!area.contains(e.relatedTarget)) box.classList.remove('drop'); });
   area.addEventListener('drop', e => { e.preventDefault(); box.classList.remove('drop'); sendFiles([...e.dataTransfer.files]); });
 }
+
+/* ---------- enlaces de sala en la app (cabina://, 18-12-2026) ---------- */
+// La app registra los enlaces cabina://. Un enlace https no puede abrir la app directamente (haría falta una cuenta de
+// desarrollador de Apple), así que la web hace de puente: al abrir el enlace de una sala en el navegador del ordenador,
+// si desde este navegador ya se abrió alguna sala en la app (prefs.appLinks), se le pasa (la primera vez, el navegador
+// pregunta si puede abrir Cabina). La primera vez se hace a mano: «App de escritorio» → «Abrir esta sala en la app».
+// El enlace cabina:// lleva lo mismo que el de Invitar (la sala, si tiene contraseña y su llave) y no sale del
+// ordenador; la app no entra sola: deja la sala puesta en la portada, como el enlace en el navegador.
+const APP_LINKS = !window.CABINA_APP && !MOBILE && !ON_PLUGIN;
+function appLink(){
+  if (!APP_LINKS || !URL_ROOM || S.room) return '';
+  const priv = QS.get('privada') === '1';
+  return 'cabina://sala?' + new URLSearchParams(priv ? { sala: URL_ROOM, privada: '1' } : { sala: URL_ROOM }) + (priv && URL_KEY ? '#k=' + URL_KEY : '');
+}
+const toAppShow = on => { $('#toApp').hidden = !on; if (on) { $('#toAppIcon').src = ICONO; $('#toAppGo').focus(); } };
+function openInApp(){
+  const url = appLink(); if (!url) return;
+  dlModal(false); toAppShow(true);
+  // Si la página pierde el foco (el aviso del navegador o la app que se abre), la app está instalada
+  const t0 = Date.now();
+  const fuera = () => {
+    removeEventListener('blur', fuera); document.removeEventListener('visibilitychange', oculta);
+    if (Date.now() - t0 > 20000) return;
+    if (!prefs.appLinks) { prefs.appLinks = true; savePrefs(); toast('Desde ahora, los enlaces de sala que abras en este navegador irán a la app.', true, 9000); }
+    $('#toAppT').textContent = '¿Se ha abierto en la app?';
+    $('#toAppSub').textContent = 'Si es así, ya puedes cerrar esta pestaña. Si no, sigue en el navegador: la sala funciona igual.';
+  };
+  const oculta = () => { if (document.hidden) fuera(); };
+  addEventListener('blur', fuera); document.addEventListener('visibilitychange', oculta);
+  location.href = url;
+}
+$('#dlOpenApp').onclick = openInApp;
+$('#toAppGo').onclick = openInApp;
+$('#toAppWeb').onclick = () => { toAppShow(false); try { sessionStorage.setItem('cabina-en-web', URL_ROOM); } catch {} };
+$('#toAppNever').onclick = () => { prefs.appLinks = false; savePrefs(); toAppShow(false); toast('Los enlaces de sala se abrirán en el navegador.', true); };
+// Al llegar con el enlace de una sala: si ya se usó la app desde aquí, se pasa a ella (salvo si en esta pestaña ya
+// se eligió seguir en el navegador, o si es el paso desde el plugin en Safari)
+{
+  let enWeb = ''; try { enWeb = sessionStorage.getItem('cabina-en-web'); } catch {}
+  if (prefs.appLinks && appLink() && enWeb !== URL_ROOM && !QS.has('entrar')) openInApp();
+}
+// En la app: enlaces cabina:// (main.js los convierte en la dirección de la web y los pasa aquí). En la portada se
+// pone esa sala; dentro de otra sala, se pregunta antes de salir. Se vuelve a comprobar todo lo que llega.
+if (window.CABINA_APP && window.CABINA_APP.onRoomLink) window.CABINA_APP.onRoomLink(raw => {
+  let u; try { u = new URL(raw); } catch { return; }
+  if (u.origin !== location.origin || u.pathname !== location.pathname) return;
+  const room = slug(u.searchParams.get('sala') || ''); if (!room) return;
+  const priv = u.searchParams.get('privada') === '1', key = keyOf(u.hash);
+  const to = location.pathname + '?' + new URLSearchParams(priv ? { sala: room, privada: '1' } : { sala: room }) + (priv && key ? '#k=' + key : '');
+  if (!S.room) { history.replaceState(null, '', to); location.reload(); return; }
+  if (S.room === room && (S.mode === 'privada') === priv) { toast('Ya estás en esa sala.'); return; }
+  $('#goRoomTxt').textContent = `Sales de «${S.room}» y vas a «${room}». Allí tendrás que pulsar Entrar.`;
+  $('#goRoom').hidden = false; $('#goRoomYes').focus();
+  $('#goRoomYes').onclick = () => { $('#goRoom').hidden = true; leaveRoom(to); };
+});
+$('#goRoomNo').onclick = () => { $('#goRoom').hidden = true; };
+$('#lna').onclick = e => { if (e.target === e.currentTarget) $('#lna').hidden = true; };
 
 // Al llegar desde la web publicada (Safari, "Abrir Cabina desde el plugin"), se entra directamente en la sala
 if (new URLSearchParams(location.search).has('entrar')) (async () => {
